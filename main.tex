@@ -7,12 +7,10 @@
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{mathrsfs}
 \usepackage{enumitem}
-\usepackage{cancel}      % \cancel
-\usepackage{centernot}   % \centernot
-\usepackage{subcaption}  % subfigure environment
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usetikzlibrary{calc}
+\usetikzlibrary{calc, decorations.pathreplacing}
+\usepackage{subcaption}
 \usepackage[hidelinks]{hyperref} % keep last
 
 % ---------------------------------------------------------------
@@ -20,15 +18,15 @@
 % ---------------------------------------------------------------
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[chapter]
-\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}{Example}[chapter]
-\newtheorem{nonexample}[example]{Non-example}
 \newtheorem*{motexample}{Motivating Example}
+\newtheorem*{nonexample}{Non-example}
 
 \theoremstyle{remark}
 \newtheorem*{note}{Note}
@@ -41,22 +39,19 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Cont}{\mathscr{C}}   % continuous functions
-\newcommand{\C}{\mathscr{C}}      % C^n(I) differentiability classes
-\newcommand{\upint}{\overline{\int}}   % upper Darboux integral
-\newcommand{\lowint}{\underline{\int}} % lower Darboux integral
 \newcommand{\Cb}{\mathscr{C}_b}   % bounded continuous functions
 \newcommand{\Part}{\mathcal{P}}   % partitions
 \newcommand{\eps}{\varepsilon}
+\newcommand{\upint}{\mathop{\overline{\int}}\nolimits}    % upper integral
+\newcommand{\lowint}{\mathop{\underline{\int}}\nolimits}  % lower integral
+\newcommand{\importance}[1]{\par\medskip\noindent\fbox{\foreach \i in {1,...,#1}{$\bigstar$}}\par}
+\newcommand{\important}{\importance{5}}
 
 % Boxed summary statements
 \newcommand{\keybox}[1]{%
   \begin{center}
     \fbox{\begin{minipage}{0.92\linewidth}\vspace{0.4em}#1\vspace{0.4em}\end{minipage}}
   \end{center}}
-
-\newcommand{\important}{\textbf{$\bigstar$ Important}\par}
-\newcommand{\importance}[1]{%
-  \textbf{Importance:}~\foreach \i in {1,...,#1}{$\bigstar$}\par}
 
 % ---------------------------------------------------------------
 % Figure colours
@@ -67,18 +62,20 @@
 \definecolor{seqD}{HTML}{1B64BE}
 \definecolor{seqE}{HTML}{0E3D7E}
 \definecolor{limitcol}{HTML}{F47230}
-\colorlet{catblue}{seqC}
-\colorlet{catorange}{limitcol}
-\colorlet{upcol}{limitcol}   % upper Darboux sums
-\colorlet{lowcol}{seqC}      % lower Darboux sums
+\definecolor{catblue}{HTML}{257DE0}
+\definecolor{catorange}{HTML}{F47230}
+\colorlet{upcol}{catorange}
+\colorlet{lowcol}{catblue}
+
+\newcommand{\inputchapter}[1]{%
+  \setcounter{chapter}{\numexpr#1-1\relax}%
+  \input{chapters/chapter_#1}}
 
 \begin{document}
-\setcounter{chapter}{1} % notes start at Ch. 2
-\input{chapters/chapter_2}
-\input{chapters/chapter_3}
-\input{chapters/chapter_4}
-\input{chapters/chapter_5}
-\input{chapters/chapter_6}
-\input{chapters/chapter_7}
+\inputchapter{2}
+\inputchapter{3}
+\inputchapter{4}
+\inputchapter{6}
+\inputchapter{7}
 
 \end{document}
