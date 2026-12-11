@@ -7,8 +7,8 @@ This section introduces three settings in which that notion makes sense: metric 
 \text{inner product space} \implies \text{normed vector space} \implies \text{metric space}.
 \]
 We begin by providing a precise definition of a metric space:
-\begin{definition}
-(Metric space). Let $X$ be a set. Let $d: X \times X \rightarrow \mathbb{R}$ be a function. We call the pair $(X,d)$ a metric space if:
+\begin{definition}[Metric space]
+Let $X$ be a set. Let $d: X \times X \rightarrow \mathbb{R}$ be a function. We call the pair $(X,d)$ a metric space if:
 \begin{enumerate}
     \item \textbf{positive-definiteness}: $d(x,y) \geq 0$ (with equality $\iff x = y$).
     \item \textbf{symmetry}: $d(x,y) = d(y,x), \forall x,y \in X$.
@@ -19,8 +19,8 @@ Any function with these three properties is called a distance function/metric.
 
 When $X$ does carry a vector space structure, we would like a distance compatible with it. The standard construction is to measure the length of a single vector and take the distance between two points to be the length of their difference.
 
-\begin{definition}
-(Normed vector space). Let $X$ be a vector space, i.e., a set in which we have vector addition and scalar multiplication. Let $\Vert .\Vert: X \rightarrow \mathbb{R}$ be a function. We call $(X,\Vert .\Vert)$ a normed vector space if:
+\begin{definition}[Normed vector space]
+Let $X$ be a vector space, i.e., a set in which we have vector addition and scalar multiplication. Let $\Vert .\Vert: X \rightarrow \mathbb{R}$ be a function. We call $(X,\Vert .\Vert)$ a normed vector space if:
 \footnote{
 An example of a normed vector space would be $X = \mathbb{R}^n$, where $\Vert x \Vert = \sqrt{\sum_{i=1}^{n} x_i^2} = \sqrt{x_1^2 + x_2^2 + ... + x_n^2}$.
 }
@@ -46,8 +46,8 @@ An example of a normed vector space would be $X = \mathbb{R}^n$, where $\Vert x 
 \pagebreak
 A norm measures length but says nothing about direction: it cannot tell us when two vectors are perpendicular. In $\mathbb{R}^n$ that information comes from the dot product, which also recovers the Euclidean norm as $\Vert x \Vert = \sqrt{x \cdot x}$. Abstracting the dot product gives our third and most structured setting.
 
-\begin{definition}
-(Inner product space). Let $X$ be a vector space and $\langle ,\rangle: X \times X \rightarrow \mathbb{R}$ be a function. We call $(X, \langle ,\rangle)$ an inner product space if:
+\begin{definition}[Inner product space]
+Let $X$ be a vector space and $\langle ,\rangle: X \times X \rightarrow \mathbb{R}$ be a function. We call $(X, \langle ,\rangle)$ an inner product space if:
 \footnote{
 An example of a inner product space is $X = \mathbb{R}^n$, where $\langle x,y \rangle = \sum_{i=1}^{n} x_i y_i$.
 }
@@ -62,17 +62,20 @@ We now show that an inner product space is still a normed space, and hence still
 \begin{proposition}
 Let $(X,\langle,\rangle)$ be an inner product space. Then, $\Vert x \Vert := \sqrt{\langle x,x \rangle}$ defines a norm on $X$.
 \end{proposition}
-\begin{lemma}
-(Cauchy-Schwarz inequality). Let $x,y \in X$. Then, $\langle x,y\rangle \leq \Vert x \Vert \Vert y\Vert = \sqrt{\langle x,x\rangle} \sqrt{\langle y,y\rangle}$.
+\begin{lemma}[Cauchy--Schwarz inequality]\label{lem:cauchy-schwarz}
+Let $x,y \in X$. Then,
+\[
+|\langle x,y\rangle| \leq \Vert x \Vert \Vert y\Vert = \sqrt{\langle x,x\rangle} \sqrt{\langle y,y\rangle}.
+\]
 \end{lemma}
 \begin{proof}
 Wlog, assume $x,y \neq 0$. Define $z = x - \frac{\langle x,y \rangle}{\Vert y\Vert^2}y$. Given positive-definiteness of $\langle z,z \rangle$, we have that:
 
 \begin{align*}
-0 \leq \langle z,z \rangle = \langle x - \frac{\langle x,y \rangle}{\Vert y\Vert^2}y, x - \frac{\langle x,y \rangle}{\Vert y\Vert^2}y \rangle \\
-= \Vert x \Vert^2 + \frac{\langle x,y \rangle^2}{\Vert y\Vert^4}\Vert y\Vert^2 - 2\frac{\langle x,y \rangle^2}{\Vert y\Vert^2} \\
-= \Vert x \Vert^2 + \frac{\langle x,y \rangle^2}{\Vert y\Vert^2} - 2\frac{\langle x,y \rangle^2}{\Vert y\Vert^2} \\
-= \Vert x \Vert^2 - \frac{\langle x,y \rangle^2}{\Vert y\Vert^2}
+0 \leq \langle z,z \rangle &= \langle x - \frac{\langle x,y \rangle}{\Vert y\Vert^2}y, x - \frac{\langle x,y \rangle}{\Vert y\Vert^2}y \rangle \\
+&= \Vert x \Vert^2 + \frac{\langle x,y \rangle^2}{\Vert y\Vert^4}\Vert y\Vert^2 - 2\frac{\langle x,y \rangle^2}{\Vert y\Vert^2} \\
+&= \Vert x \Vert^2 + \frac{\langle x,y \rangle^2}{\Vert y\Vert^2} - 2\frac{\langle x,y \rangle^2}{\Vert y\Vert^2} \\
+&= \Vert x \Vert^2 - \frac{\langle x,y \rangle^2}{\Vert y\Vert^2}
 \end{align*}
 Thus, $\frac{\langle x,y \rangle^2}{\Vert y\Vert^2} \leq \Vert x \Vert^2 \implies \langle x,y \rangle^2 \leq \Vert x \Vert^2 \Vert y\Vert^2 \implies |\langle x,y \rangle| \leq \Vert x \Vert \Vert y\Vert$.
 \end{proof}
@@ -86,8 +89,8 @@ We prove the proposition by demonstrating each condition holds.
 \end{proof}
 \pagebreak
 Note that an inner product space allows us to define the angle between two points:
-\begin{definition}
-(Angles). Let $x,y \in X$, where $x,y \neq 0$. The angle between $x$ and $y$ is defined by:
+\begin{definition}[Angles]
+Let $x,y \in X$, where $x,y \neq 0$. The angle between $x$ and $y$ is defined by:
 \[
 \measuredangle(x,y) = \arccos \left( \frac{\langle x, y \rangle}{\sqrt{\langle x, x \rangle  \langle y, y \rangle}} \right)
 \]
@@ -105,8 +108,8 @@ To prove that a set $X$ equipped with a function $d: X \times X \rightarrow \mat
 We now have a formal definition of a metric space: a metric space is simply some set $X$ paired with a distance function $d: X \times X \rightarrow \mathbb{R}$ that satisfies positive-definiteness, symmetry, and the triangle inequality. 
 This now allows us to have some notion of how far apart two elements $x,y\in X$ are.
 
-\begin{definition}
-(Open/closed balls). Let $(X,d)$ be a metric space. Let $x \in X$, $r > 0$. We call
+\begin{definition}[Open/closed balls]
+Let $(X,d)$ be a metric space. Let $x \in X$, $r > 0$. We call
 \[
 B_r(x) = \{y \in X \ | \ d(x,y) < r\}
 \]
@@ -120,25 +123,25 @@ the `closed ball' of radius $r$ around $x$.
 \subsection{Open sets}
 With our new definition of a ball, we can describe subsets of a metric space by how they sit relative to balls. The central notion of this section is that of an \emph{open} subset of $X$, which is defined through \emph{interior points}. First, we record a simpler property that is also expressed in terms of balls.
 
-\begin{definition}
-(Boundedness). Let $(X,d)$ be a metric space and let $A \subseteq X$. 
+\begin{definition}[Boundedness]
+Let $(X,d)$ be a metric space and let $A \subseteq X$. 
 We say $A$ is \textbf{bounded} if there exists a point $x \in X$ and a radius $r > 0$ such that $A \subseteq B_r(x)$.
 \end{definition}
 \begin{remark}
 In other words, $A$ is bounded in $(X,d)$ precisely when some ball contains it. Intuitively, $A$ does not run off to infinity.
 \end{remark}
 
-\begin{definition}
-(Interior points). Let $(X,d)$ be a metric space and let $A \subseteq X$. 
+\begin{definition}[Interior points]
+Let $(X,d)$ be a metric space and let $A \subseteq X$. 
 We say that $x \in A$ is an \textbf{interior point} of $A$ if there exists an $\varepsilon > 0$ s.t. $B_{\varepsilon}(x) \subseteq A$.
 \end{definition}
 \begin{remark}
-This definition describes a particular element of the set $x \in A$, which itself is a subset of the metric space $(X,d)$. If we can construct a ball some ball around $x$ so that the ball stays entirely inside $A$, then that means $x$ is an interior point.
+This definition describes a particular element of the set $x \in A$, which itself is a subset of the metric space $(X,d)$. If we can construct some ball around $x$ so that the ball stays entirely inside $A$, then that means $x$ is an interior point.
 \end{remark}
 
 With our definition of interior points, we can now define what an ``open set" is precisely.
-\begin{definition}
-(Open set). Let $(X,d)$ be a metric space and let $A \subseteq X$. We say that $A$ is \textbf{open} if every $x \in A$ is an interior point of $A$.
+\begin{definition}[Open set]
+Let $(X,d)$ be a metric space and let $A \subseteq X$. We say that $A$ is \textbf{open} if every $x \in A$ is an interior point of $A$.
 \end{definition}
 
 \begin{proposition}
@@ -157,15 +160,15 @@ To show that $B_r(x)$ is open, we must show that each of its points is an interi
 
 \subsection{Closed sets}
 In order to describe closed sets, we need a way to capture the points that a set gets arbitrarily close to, whether or not those points belong to the set.
-\begin{definition}
-    (Limit/cluster point.) Let $(X,d)$ be a metric space and let $A \subseteq X$. 
+\begin{definition}[Limit/cluster point]
+Let $(X,d)$ be a metric space and let $A \subseteq X$. 
     We call $x \in X$ a \textbf{limit point} (or \textbf{cluster point}) of $A$ if for every $\varepsilon > 0$, there exists $y \in A$ with $x \neq y$ (depending on $\varepsilon$) such that $d(x,y) < \varepsilon$.
 
     A point of $A$ that is not a limit point of $A$ is called an \textbf{isolated point} of $A$.
 \end{definition}
 
-\begin{definition}
-    (Closed sets.) Let $(X,d)$ be a metric space. We say that $A \subseteq X$ is \textbf{closed} if every limit point of $A$ is contained in $A$.
+\begin{definition}[Closed sets]
+Let $(X,d)$ be a metric space. We say that $A \subseteq X$ is \textbf{closed} if every limit point of $A$ is contained in $A$.
 \end{definition}
 
 \begin{proposition}
@@ -173,7 +176,7 @@ In order to describe closed sets, we need a way to capture the points that a set
 \end{proposition}
 \begin{proof}
     Recall that $\bar{B}_r(x) = \{ z \in X | d(x,z) \leq r \}$. We show that
-    $(\bar{B}_r(x))^c$ is open.
+    $(\bar{B}_r(x))^c$ is open, which suffices by Theorem~\ref{thm:open-iff-complement-closed} below.
     
     Let $y \in (\bar{B}_r(x))^c$. Then $y \notin \bar{B}_r(x)$, so $d(x,y) > r$.
     Let $\varepsilon = d(x,y) - r > 0$.
@@ -254,7 +257,7 @@ In order to describe closed sets, we need a way to capture the points that a set
 The reverse triangle inequality comes from the triangle inequality:
 \[
 d(x,z) \leq d(x,y) + d(y,z) \implies
-d(x,z) - d(x,y) \leq d(y,z) \\
+d(x,z) - d(x,y) \leq d(y,z)
 \]
 
 \clearpage
@@ -267,7 +270,7 @@ In a metric space $(X,d)$ where $A \subseteq X$, we say that:
 \end{enumerate}
 
 We will now introduce an incredibly useful theorem of $A$ and its complement, $A^c$.
-\begin{theorem}
+\begin{theorem}\label{thm:open-iff-complement-closed}
     Let $(X,d)$ be a metric space and $A \subseteq X$. Then, $A \subseteq X$ is open $\iff$ $A^c \subseteq X$ is closed.
 \end{theorem}
 \begin{proof}
@@ -293,15 +296,15 @@ We prove each statement one by one.
         \item Let $O_{\alpha}, \alpha \in A$ be a collection of open sets. Let $x\in \bigcup_{\alpha \in A} O_{\alpha}$. Then, $x \in O_{\alpha_0}$ for some $\alpha_0 \in A$. Since $O_{\alpha_0}$ is an open set, there exists some $\varepsilon > 0$ s.t. $B_{\varepsilon}(x) \subseteq O_{\alpha_0}$. Then, $B_{\varepsilon}(x) \subseteq \bigcup_{\alpha \in A} O_{\alpha}$. Hence $x$ is an interior point of $\bigcup_{\alpha \in A} O_{\alpha} \implies \bigcup_{\alpha \in A} O_{\alpha}$ is open. 
         \item Let $O_1, ..., O_n$ be a finite collection of open sets. Let $x \in \bigcap_{i=1}^{n} O_i$. Then, $x \in O_i$ for $i = 1,...,n$. Since $O_i$ are open sets, there exists a $\varepsilon_{i} > 0$ s.t. $B_{\varepsilon_{i}}(x) \subseteq O_i$. 
         Let $\varepsilon = \min\{\varepsilon_1,...,\varepsilon_n\}$. Then, $B_{\varepsilon}(x) \subseteq B_{\varepsilon_i}(x)$ for $i = 1,...,n$. Thus $B_{\varepsilon}(x) \subseteq \bigcap_{i=1}^{n} O_i$. Therefore, $x$ is an interior point of $\bigcap_{i=1}^{n} O_i$ and $\bigcap_{i=1}^{n} O_i$ is open.
-        \item and (iv) Follows from (i), (ii), and the Theorem above.
+        \item and (iv) Follow from (i), (ii), and Theorem~\ref{thm:open-iff-complement-closed}, by taking complements.
     \end{enumerate}
 \end{proof}
 \begin{remark}
     In general, (ii) and (iii) is not true for infinitely many sets. For example, $\bigcap_{i=1}^{\infty} (-\frac{1}{i}, 1 + \frac{1}{i}) = [0,1]$ is not open, and $\bigcup_{i=3}^{\infty} [\frac{1}{i}, 1- \frac{1}{i}] = (0,1)$ is not closed. 
 \end{remark}
 \clearpage
-\begin{definition}
-    (Closure of A, $\bar{A}$). Let $(X,d)$ be a metric space, and let $A \subseteq X$. We denote with $A'$ the set of limit points of $A$, and denote the set $\bar{A} := A \cup A'$ the \textbf{closure} of $A$.
+\begin{definition}[Closure of A, $\bar{A}$]
+Let $(X,d)$ be a metric space, and let $A \subseteq X$. We denote with $A'$ the set of limit points of $A$, and denote the set $\bar{A} := A \cup A'$ the \textbf{closure} of $A$.
 \end{definition}
 \begin{proposition}
 Let $(X,d)$ be a metric space and $A,B \subseteq X$. Then:
@@ -371,8 +374,8 @@ In this section we now introduce the notion of compactness, which will probably 
     $\tfrac{1}{n} < \varepsilon$.
 \end{proof}
 
-\begin{definition}
-    Let $(X,d)$ be a metric space, and let $A \subseteq X$. We call a collection of open sets, $\{O_{\alpha} | \alpha \in A\}$, an ``open cover" of $A$ if $A \subseteq \bigcup_{\alpha \in \mathcal{A}} O_{\alpha}$. An open cover $\{O_{\alpha} | \alpha \in B\}$ is called a ``subcover" of $\{O_{\alpha} | \alpha \in A\}$ if $B \subseteq A$ and $A \subseteq \{O_{\alpha} | \alpha \in B\}$. The set $A$ is compact if \textbf{every open cover of A admits a finite subcover}, i.e., the subcover contains only finitely many open sets.
+\begin{definition}[Open cover, compactness]\label{def:compact}
+    Let $(X,d)$ be a metric space, and let $A \subseteq X$. We call a collection of open sets, $\{O_{\alpha} | \alpha \in \mathcal{A}\}$, an ``open cover" of $A$ if $A \subseteq \bigcup_{\alpha \in \mathcal{A}} O_{\alpha}$. An open cover $\{O_{\alpha} | \alpha \in \mathcal{B}\}$ is called a ``subcover" of $\{O_{\alpha} | \alpha \in \mathcal{A}\}$ if $\mathcal{B} \subseteq \mathcal{A}$ and $A \subseteq \bigcup_{\alpha \in \mathcal{B}} O_{\alpha}$. The set $A$ is compact if \textbf{every open cover of A admits a finite subcover}, i.e., the subcover contains only finitely many open sets.
 \end{definition}
 
 There are a few things worth noting about this definition of compactness.
@@ -388,7 +391,7 @@ Later on, we will prove the Heine--Borel theorem, which states that a subset of 
     The interval $(0,1) \subseteq \mathbb{R}$ is not compact.
 \end{proposition}
 \begin{proof}
-    We prove the proposition by showing an open cover of $(0,1)$ that fails to admit a finite subcover. Let $O_i = (\frac{1}{i},1)$ for $i \geq 2$. Then, $\bigcup_{i=2}^{\infty} O_i = (0,1)$, i.e., $\{O_i | n \in \mathbb{N}_{\geq 2}\}$ is an open cover of $(0,1)$. Let $O_{i_1},...,O_{i_n}$ be a finite subcover. Then, $\bigcup_{i=1}^n O_i = (\xi, 1)$, where $\xi = \min\{\frac{1}{i_1}, ..., \frac{1}{i_n} \} > 0$. Thus, no finite subcollection of
+    We prove the proposition by showing an open cover of $(0,1)$ that fails to admit a finite subcover. Let $O_i = (\frac{1}{i},1)$ for $i \geq 2$. Then, $\bigcup_{i=2}^{\infty} O_i = (0,1)$, i.e., $\{O_i | i \in \mathbb{N}_{\geq 2}\}$ is an open cover of $(0,1)$. Let $O_{i_1},...,O_{i_n}$ be a finite subcover. Then, $\bigcup_{j=1}^n O_{i_j} = (\xi, 1)$, where $\xi = \min\{\frac{1}{i_1}, ..., \frac{1}{i_n} \} > 0$. Thus, no finite subcollection of
     $\{O_i\}$ covers $(0,1)$. Since this open cover does not admit a finite subcover of $(0,1)$, the open interval is not compact.
 \end{proof}
 
@@ -413,15 +416,15 @@ Compact sets have very nice properties. In this section we will start by noting 
 \begin{proof}
 \leavevmode
 \begin{enumerate}[label=(\roman*)]
-    \item It suffices to show that the complement $A^c$ is open. Let $x \in A^c$ be arbitrary. For each $y \in A$, let $O_y$ and $U_y$ be open sets such that $x \in U_y$, $y \in O_y$and $O_y \cap U_y = \emptyset$. In other words, $O_y = B_{\frac{d(x,y)}{3}}(y)$ and $U_y = B_{\frac{d(x,y)}{3}}(x)$. Then, $\{O_y | y \in A\}$ is an open cover of $A$. By compactness of A, there exists a finite subcover $y_1,...,y_n$ s.t. $A \subseteq \bigcup_{i=1}^n O_{y_i}$. This implies that $(\bigcap_{i=1}^{n} U_{y_i})\cap A = \emptyset$, since $O_{y_i} \cap A_{y_i} = \emptyset$. Therefore $\bigcap_{i=1}^{n} U_{y_i} \subseteq A^c$ and is open. Hence $\exists \varepsilon > 0$ s.t. $B_{\varepsilon}(x) \subseteq \bigcap_{i=1}^{n} U_{y_i} \subseteq A^c$. Hence $x$ is an interior point of $A$. Since $x$ was arbitrary, this holds for all $x \in A^c$, hence $A^c$ is open $\implies$ $A$ is closed.
-    \item Let $B \subseteq A$, where $A$ is closed. Let $\{O_{\alpha} | \alpha \in \mathcal{A}\}$ be an open cover of $B$. Since $B$ is closed, $B^c$ is open. Moreover, $(\bigcup_{\alpha \in \mathcal{A}} O_{\alpha})\cup B^c = X$. Hence, $A \subseteq (\bigcup_{\alpha \in \mathcal{A}} O_{\alpha})\cup B^c$, and $\{O_{\alpha} | \alpha \in \mathcal{A}\}$ together with $B^c$ form an open cover of $A$. By compactness of $A$, there exists a finite many $B^c, O_{\alpha_1},...,O_{\alpha_n}$ covering A. Consequently, $B \subseteq \bigcup_{i=1}^n O_{\alpha_i}$, hence we have found a finite subcover of $B$. Thus, $B$ is also compact.
-    \item For each $y \in A$, let $O_y = B_1(y)$. Then, $\{O_y | y \in A \}$ form an open cover of $A$. By compactness, there exists finitely many $y_1,...,y_n$ s.t. $A \subseteq \bigcup_{i=1}^n O_{y_i}$. Then, $A \subseteq B_{2n}(y_i)$. Hence $A$ is bounded.
+    \item It suffices to show that the complement $A^c$ is open. Let $x \in A^c$ be arbitrary. For each $y \in A$, let $O_y$ and $U_y$ be open sets such that $x \in U_y$, $y \in O_y$, and $O_y \cap U_y = \emptyset$. In other words, $O_y = B_{\frac{d(x,y)}{3}}(y)$ and $U_y = B_{\frac{d(x,y)}{3}}(x)$. Then, $\{O_y | y \in A\}$ is an open cover of $A$. By compactness of A, there exists a finite subcover $y_1,...,y_n$ s.t. $A \subseteq \bigcup_{i=1}^n O_{y_i}$. This implies that $(\bigcap_{i=1}^{n} U_{y_i})\cap A = \emptyset$, since $O_{y_i} \cap U_{y_i} = \emptyset$. Therefore $\bigcap_{i=1}^{n} U_{y_i} \subseteq A^c$ and is open. Hence $\exists \varepsilon > 0$ s.t. $B_{\varepsilon}(x) \subseteq \bigcap_{i=1}^{n} U_{y_i} \subseteq A^c$. Hence $x$ is an interior point of $A^c$. Since $x$ was arbitrary, this holds for all $x \in A^c$, hence $A^c$ is open $\implies$ $A$ is closed.
+    \item Let $B \subseteq A$, where $B$ is closed. Let $\{O_{\alpha} | \alpha \in \mathcal{A}\}$ be an open cover of $B$. Since $B$ is closed, $B^c$ is open. Moreover, $(\bigcup_{\alpha \in \mathcal{A}} O_{\alpha})\cup B^c = X$. Hence, $A \subseteq (\bigcup_{\alpha \in \mathcal{A}} O_{\alpha})\cup B^c$, and $\{O_{\alpha} | \alpha \in \mathcal{A}\}$ together with $B^c$ form an open cover of $A$. By compactness of $A$, there exist finitely many $B^c, O_{\alpha_1},...,O_{\alpha_n}$ covering A. Consequently, $B \subseteq \bigcup_{i=1}^n O_{\alpha_i}$, hence we have found a finite subcover of $B$. Thus, $B$ is also compact.
+    \item For each $y \in A$, let $O_y = B_1(y)$. Then, $\{O_y | y \in A \}$ form an open cover of $A$. By compactness, there exists finitely many $y_1,...,y_n$ s.t. $A \subseteq \bigcup_{i=1}^n O_{y_i}$. Let $R = 1 + \max_{1 \leq i \leq n} d(y_1, y_i)$. Every $a \in A$ lies in some $B_1(y_i)$, so $d(y_1, a) \leq d(y_1, y_i) + d(y_i, a) < R$. Then, $A \subseteq B_{R}(y_1)$. Hence $A$ is bounded.
 \end{enumerate}
 \end{proof}
 
 \clearpage
-\begin{theorem}
-    (Cantor Intersection Theorem). Let $(X,d)$ be a metric space, and let $K_i$, $i \in \mathbb{N}$ be compact. Then,
+\begin{theorem}[Cantor Intersection Theorem]\label{thm:cantor-intersection}
+Let $(X,d)$ be a metric space, and let $K_i$, $i \in \mathbb{N}$ be compact. Then,
     \begin{enumerate}[label=(\roman*)]
         \item Suppose that finite intersections, $K_{i_1} \cap ... \cap K_{i_n}$, are nonempty. Then the infinite intersection $\bigcap_{i=1}^{\infty} K_{i}$ is nonempty.
         \item Suppose that $K_{i+1} \subseteq K_i$ for $K_i \neq \emptyset$. Then, $\bigcap_{i=1}^{\infty} K_i$ is nonempty.
@@ -430,36 +433,145 @@ Compact sets have very nice properties. In this section we will start by noting 
 \begin{proof}
     \leavevmode
     \begin{enumerate}[label=(\roman*)]
-        \item Suppose for contradiction that $\bigcap_{i=1}^{\infty} K_{i} = \emptyset$. This implies that $\bigcup_{i=1}^{\infty} O_i = X$, where $O_i = K_i^c$. Note that $O_i$ are open sets. Fix $K_1$. Then, $K_1 \subseteq \bigcup_{i=1}^{\infty} O_i$, where $\{O_i | i \in \mathbb{N}\}$ is an open cover of $K_1$. Since $K_1$ is itself compact, there exists $i_1,...,i_n$ s.t. $K_1 \subseteq \bigcup_{j=1}^n O_{ij}$. This implies that $(\bigcap_{i=1}^n K_{ij})\cap K_1 \neq \emptyset$. However this contradicts our initial assumption.
+        \item Suppose for contradiction that $\bigcap_{i=1}^{\infty} K_{i} = \emptyset$. This implies that $\bigcup_{i=1}^{\infty} O_i = X$, where $O_i = K_i^c$. Note that $O_i$ are open sets. Fix $K_1$. Then, $K_1 \subseteq \bigcup_{i=1}^{\infty} O_i$, where $\{O_i | i \in \mathbb{N}\}$ is an open cover of $K_1$. Since $K_1$ is itself compact, there exist $i_1,...,i_n$ s.t. $K_1 \subseteq \bigcup_{j=1}^n O_{i_j}$. By De Morgan's laws, $\bigcup_{j=1}^n O_{i_j} = (\bigcap_{j=1}^n K_{i_j})^c$, so $K_1 \cap (\bigcap_{j=1}^n K_{i_j}) = \emptyset$. However, this contradicts our assumption that finite intersections are nonempty.
         \item Given $K_{i_1},...,K_{i_n}$, let $i = \max\{i_1, ..., i_n\}$. Then $K_{i_1} \cap ... \cap K_{i_n} = K_i \neq \emptyset$. Consequently, the result follows from (i).
     \end{enumerate}
 \end{proof}
 
-\begin{theorem}
-    (Interval nesting principle). Let $I_n = [a_n, b_n]$ be a family of nonempty closed intervals such that $I_{n+1} \subseteq I_n$. Then $\bigcap_{n \in \mathbb{N}}  I_n \neq \emptyset$.
+\begin{theorem}[Interval nesting principle]\label{thm:interval-nesting}
+Let $I_n = [a_n, b_n]$ be a family of nonempty closed intervals such that $I_{n+1} \subseteq I_n$. Then $\bigcap_{n \in \mathbb{N}}  I_n \neq \emptyset$.
 \end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm, y=1cm,
+    brk/.style={line width=1pt},
+    lbl/.style={font=\small}]
+  \draw[->, gray] (-0.4,0) -- (8.4,0) node[right, black] {$\mathbb{R}$};
+  \foreach \a/\b/\h/\c/\n in {0.4/7.6/2.0/seqB/1, 1.6/6.5/1.3/seqC/2, 2.8/5.3/0.6/seqE/3}{
+    \draw[\c, brk] (\a+0.14,-0.2) -- (\a,-0.2) -- (\a,0.2) -- (\a+0.14,0.2);
+    \draw[\c, brk] (\b-0.14,-0.2) -- (\b,-0.2) -- (\b,0.2) -- (\b-0.14,0.2);
+    \node[lbl, below=3pt] at (\a,-0.2) {$a_\n$};
+    \node[lbl, below=3pt] at (\b,-0.2) {$b_\n$};
+    \draw[\c, decorate, decoration={brace, amplitude=5pt}] (\a,\h) -- (\b,\h)
+      node[midway, above=5pt, lbl, text=black] {$I_\n$};
+  }
+  \fill[catorange] (4.05,0) circle (2.2pt);
+  \node[lbl, below=6pt] at (4.05,-0.2) {$x$};
+\end{tikzpicture}
+\caption{Nested intervals $I_1\supseteq I_2\supseteq I_3\supseteq\cdots$. The point
+$x=\sup_n a_n$ lies in every $I_n$.}
+\label{fig:interval-nesting}
+\end{figure}
 \begin{proof}
-    Let $m,n \in \mathbb{N}$. Then, $I_{n+m} \neq \emptyset$ and $I_{n+m} \subseteq I_n$ imply that $a_n \leq a_{n+m} \leq b_{n+m} \leq b_n$. Let $x = \sup A$, where $A = \{a_n | n \in \mathbb{N}\}$. Note that $\sup A$ exists as $A$ is bounded above by $b_0$. Since $x$ is $\sup A$, then $x \geq a_n, \forall n \in \mathbb{N}$. It is also the least upper bound, i.e., $x \leq c$ for any $c \geq a_n, \forall n \in \mathbb{N}$. In particular $x \leq b_n,  \forall b \in \mathbb{N}$. Thus, $a_n \leq x \leq b_n$ for all $n \in \mathbb{N}$. Thus $x \in [a_n, b_n]$. Since this is true for all $n \in \mathbb{N}$, $\bigcap_{n\in\mathbb{N}} I_n \neq \emptyset$.
+    Let $m,n \in \mathbb{N}$. Then, $I_{n+m} \neq \emptyset$ and $I_{n+m} \subseteq I_n$ imply that $a_n \leq a_{n+m} \leq b_{n+m} \leq b_n$. Let $x = \sup A$, where $A = \{a_n | n \in \mathbb{N}\}$. Note that $\sup A$ exists as $A$ is bounded above by $b_0$. Since $x$ is $\sup A$, then $x \geq a_n, \forall n \in \mathbb{N}$. It is also the least upper bound, i.e., $x \leq c$ for any $c \geq a_n, \forall n \in \mathbb{N}$. In particular, every $b_n$ is such an upper bound (for any $k$, $a_k \leq a_{\max\{k,n\}} \leq b_{\max\{k,n\}} \leq b_n$), so $x \leq b_n$, $\forall n \in \mathbb{N}$. Thus, $a_n \leq x \leq b_n$ for all $n \in \mathbb{N}$. Thus $x \in [a_n, b_n]$. Since this is true for all $n \in \mathbb{N}$, $\bigcap_{n\in\mathbb{N}} I_n \neq \emptyset$.
 \end{proof}
 
-\begin{theorem}
-    The closed interval $[0,1] \subseteq \mathbb{R}$ is compact.
+\begin{theorem}\label{thm:interval-compact}
+    The closed interval $[a,b] \subseteq \mathbb{R}$ is compact.
 \end{theorem}
 \begin{proof}
-    We prove the statement by contradiction. Suppose $[0,1] \subseteq \mathbb{R}$ is not compact. Then, there exists some open cover $\{O_{\alpha} | \alpha \in \mathcal{A}\}$ that fails to admit a finite subcover. Define:
-    \begin{align*}
+    We prove the statement by contradiction. Suppose $[a,b] \subseteq \mathbb{R}$ is not compact. Then, there exists some open cover $\{O_{\alpha} | \alpha \in \mathcal{A}\}$ that fails to admit a finite subcover. Define:
+    \begin{gather*}
         I_{0,1} = [a,b] \\
         I_{1,1} = [a, \frac{a+b}{2}], \ I_{1,2} = [\frac{a+b}{2}, b], \\
         I_{2,1} = [a, a + \frac{b-a}{4}], ..., I_{2,4} = [a + 3\frac{b-a}{4}, a + 4\frac{b-a}{4}] \\
         ... \\
         I_{n,m} = [a + (m-1)\frac{b-a}{2^n}, a + m\frac{b-a}{2^n}],
-    \end{align*}
-    for $1 \leq m \leq 2^n$. Since $J_0$ = $I_{0,1}$ does not admit a finite subcover, either $I_{1,1}$ or $I_{1,2}$ does not admit a finite subcover. Denote this interval $J_1$. Iterating, this yields a intervals $J_n$ such that $J_n \neq \emptyset$, $J_{n+1} \subseteq J_n$, and $J_n$ does not admit a finite subcover.
+    \end{gather*}
+    for $1 \leq m \leq 2^n$. Since $J_0$ = $I_{0,1}$ does not admit a finite subcover, either $I_{1,1}$ or $I_{1,2}$ does not admit a finite subcover. Denote this interval $J_1$. Iterating, this yields intervals $J_n$ such that $J_n \neq \emptyset$, $J_{n+1} \subseteq J_n$, and $J_n$ does not admit a finite subcover.
 
-    By the interval nesting principle, there exists an $x \in \bigcap_{n\in \mathbb{N}} J_n$. Then, $x \in O_{\alpha_0}$ for some $\alpha_0 \in \mathcal{A}$. Since $O_{\alpha_0}$ is an open set, $\exists \varepsilon > 0$ s.t. $B_{\varepsilon}(x) = (x-\varepsilon,x+\varepsilon) \subseteq O_{\alpha_0}$. Choose $N$ large enough such that the length of the interval $J_N$ satisfies $\frac{b-a}{2^N} < \varepsilon \implies N = \log_2(\frac{b-a}{\varepsilon})$, which exists by the Archimedean principle. Then, $J_n \subseteq (x-\varepsilon,x+\varepsilon) \subseteq O_{\alpha_0}$. However, this is a contradiction, since this would yield a finite subcover of $J_n$. Indeed, this subcover contains the single open set $O_{\alpha_0}$.
+    By the interval nesting principle, there exists an $x \in \bigcap_{n\in \mathbb{N}} J_n$. Then, $x \in O_{\alpha_0}$ for some $\alpha_0 \in \mathcal{A}$. Since $O_{\alpha_0}$ is an open set, $\exists \varepsilon > 0$ s.t. $B_{\varepsilon}(x) = (x-\varepsilon,x+\varepsilon) \subseteq O_{\alpha_0}$. Choose $N \in \mathbb{N}$ large enough such that the length of the interval $J_N$ satisfies $\frac{b-a}{2^N} < \varepsilon$ (i.e., $N > \log_2(\frac{b-a}{\varepsilon})$), which exists by the Archimedean property. Since $x \in J_N$, we get $J_N \subseteq (x-\varepsilon,x+\varepsilon) \subseteq O_{\alpha_0}$. However, this is a contradiction, since this would yield a finite subcover of $J_N$. Indeed, this subcover contains the single open set $O_{\alpha_0}$.
+\end{proof}
+
+
+\begin{definition}[$k$-cells]\label{def:k-cell}
+A \textbf{$k$-cell} is a subset of $\mathbb{R}^k$, given $(a_1,\dots,a_k,b_1,\dots,b_k)$, of the form:
+\[
+I = \{(x_1,\dots,x_k) \in \mathbb{R}^k \mid x_j \in [a_j,b_j] \text{ for } j = 1,\dots,k\}.
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:nested-k-cells}
+If $\{I_n\}$ is a sequence of nonempty, nested $k$-cells ($I_{n+1} \subseteq I_n$), then $\bigcap_{n=1}^{\infty} I_n \neq \emptyset$.
+\end{proposition}
+\begin{proof}
+Let $I_n = [a_1^n, b_1^n] \times \dots \times [a_k^n, b_k^n] \subseteq \mathbb{R}^k$. For each coordinate $i = 1,\dots,k$, the intervals $[a_i^n, b_i^n]$ are nonempty and nested in $n$. Let $\alpha_i := \sup_n \{a_i^n\}$. By the interval nesting principle (Theorem~\ref{thm:interval-nesting}, whose proof shows that this supremum lies in every interval), $\alpha_i \in \bigcap_{n=1}^{\infty} [a_i^n, b_i^n]$, i.e., $\alpha_i \in [a_i^n, b_i^n]$ $\forall n \in \mathbb{N}$.
+Let $\alpha = (\alpha_1,\dots,\alpha_k)$. For every $n$, each coordinate satisfies $\alpha_i \in [a_i^n, b_i^n]$. Hence $\alpha \in \bigcap_{n=1}^{\infty} I_n \implies \bigcap_{n=1}^{\infty} I_n \neq \emptyset$.
+\end{proof}
+
+\begin{theorem}[Every $k$-cell in $\mathbb{R}^k$ is compact]\label{thm:k-cell-compact}
+Let $I \subseteq \mathbb{R}^k$ be a $k$-cell. Then, $I$ is compact.
+\end{theorem}
+\begin{proof}
+Let $I = [a_1,b_1] \times \dots \times [a_k,b_k]$. Define
+\[
+\delta := \Vert a - b \Vert = \sqrt{\textstyle\sum_{i=1}^{k} |a_i - b_i|^2}.
+\]
+Assume, for contradiction, that $I$ is \emph{not} compact. Then, there exists an open cover $\{G_\alpha\}_{\alpha \in \mathcal{A}}$ s.t.\ $I \subseteq \bigcup_{\alpha \in \mathcal{A}} G_\alpha$, that fails to admit a finite subcover.
+First, bisect $I$ into $2^k$ $k$-cells by setting $c_i = \frac{a_i + b_i}{2}$. Then, one of these subcells \emph{must} have the property that $\{G_\alpha\}_{\alpha \in \mathcal{A}}$ covers it, but fails to admit a finite subcover. Call that subcell $I_1$.
+Iterating this process, we obtain nested $k$-cells $I \supset I_1 \supset I_2 \supset \cdots$ that all fail to admit a finite subcover. Notice that if $x, y \in I_n$, then $\Vert x - y \Vert \leq \frac{\delta}{2^n}$.
+
+By the proposition above (Proposition~\ref{prop:nested-k-cells}), $\bigcap_{n=1}^{\infty} I_n \neq \emptyset$, so $\exists x \in \bigcap_{n=1}^{\infty} I_n$. Since the open cover $\{G_\alpha\}_{\alpha \in \mathcal{A}}$ covers $I$, $\exists \alpha_0 \in \mathcal{A}$ s.t.\ $x \in G_{\alpha_0}$. By openness of $G_{\alpha_0}$, $\exists \varepsilon > 0$ s.t.\ $B_\varepsilon(x) \subseteq G_{\alpha_0}$. Choose $N$ large enough s.t.\ $\frac{\delta}{2^N} < \varepsilon$. For any $y \in I_N$, we have that
+\[
+\Vert x - y \Vert \leq \frac{\delta}{2^N} < \varepsilon.
+\]
+Hence, $I_N \subseteq B_\varepsilon(x) \subseteq G_{\alpha_0}$. Then, $\{G_{\alpha_0}\}$ is a finite subcover of $I_N$, which is a contradiction. Thus $I$ is compact.
 \end{proof}
 
 \clearpage
-\begin{theorem}
-    (Heine-Borel Theorem).
+\section{Limit Point Compactness and the Heine--Borel Theorem.}
+
+\begin{definition}[Limit point compact]\label{def:limit-point-compact}
+Let $(X,d)$ be a metric space, and $K \subseteq X$. $K$ is said to be \textbf{limit point compact} if \emph{every infinite subset} $A \subseteq K$ has a limit point in $K$. That is, for every infinite subset $A \subseteq K$, $\exists p \in K$ s.t.\ $\forall \varepsilon > 0$,
+\[
+\big(B_\varepsilon(p) \setminus \{p\}\big) \cap A \neq \emptyset.
+\]
+\end{definition}
+\begin{remark}
+The opposite: $K$ is \emph{not} limit point compact if there exists an infinite subset $A \subseteq K$ s.t.\ $\forall p \in K$, $\exists \varepsilon > 0$ s.t.
+\[
+\big(B_\varepsilon(p) \setminus \{p\}\big) \cap A = \emptyset.
+\]
+\end{remark}
+
+\begin{theorem}[Heine--Borel]\label{thm:heine-borel}
+Let $K \subseteq \mathbb{R}^n$. Then, the following are \emph{equivalent}:
+\begin{enumerate}[label=(\roman*)]
+    \item $K$ is closed and bounded.
+    \item $K$ is compact.
+    \item $K$ is limit point compact.
+\end{enumerate}
 \end{theorem}
+\begin{proof}
+We show (i) $\Rightarrow$ (ii) $\Rightarrow$ (iii) and (iii) $\Rightarrow$ (i).
+
+\medskip
+\noindent\underline{(i) $\Rightarrow$ (ii).} Suppose $K \subseteq \mathbb{R}^n$ is closed and bounded. Since $K$ is bounded, we have that $K \subseteq C$ for some $C \subseteq \mathbb{R}^n$, where $C$ is itself some $n$-cell. Since $C$ is an $n$-cell, it is compact (Theorem~\ref{thm:k-cell-compact}). Since $K$ is \emph{closed} and $K \subseteq C$, i.e., a closed \emph{subset of a compact set}, $K$ is compact.
+
+\medskip
+\noindent\underline{(ii) $\Rightarrow$ (iii).} Suppose, for contradiction, that $K$ is not limit point compact. Then, there is an infinite subset $A \subseteq K$ such that for each $y \in K$, $\exists \varepsilon(y) > 0$ s.t.\ $\big(B_{\varepsilon(y)}(y) \setminus \{y\}\big) \cap A = \emptyset$. Consider the open cover $\{B_{\varepsilon(y)}(y) \mid y \in K\}$. By compactness of $K$, $\exists \{y_1,\dots,y_n\}$ s.t.
+\[
+\bigcup_{i=1}^{n} B_{\varepsilon(y_i)}(y_i) \supseteq K.
+\]
+Since $A \subseteq K$, $A \subseteq \bigcup_{i=1}^{n} B_{\varepsilon(y_i)}(y_i)$. Since each ball $B_{\varepsilon(y_i)}(y_i)$ meets $A$ in at most the point $y_i$, therefore,
+\[
+A = \Big(\bigcup_{i=1}^{n} B_{\varepsilon(y_i)}(y_i)\Big) \cap A \subseteq \{y_1,\dots,y_n\}.
+\]
+Thus $A \subseteq \{y_1,\dots,y_n\}$. However, this is a contradiction, since we assumed that $A$ was infinite.
+
+\medskip
+\noindent\underline{(iii) $\Rightarrow$ (i).} Suppose that $K$ is limit point compact. We want to show that $K$ is closed and bounded. We prove both via contradiction.
+
+\emph{Closedness:} Suppose, for contradiction, that $K$ is not closed. Then, there exists a limit point of $K$ that is not contained in $K$. If $x \notin K$ is a limit point of $K$, then $\forall \varepsilon > 0$, $\exists y \in K$, $x \neq y$, s.t.\ $d(x,y) < \varepsilon$. For each $\varepsilon = \frac{1}{i}$, $i \in \mathbb{N}$, let $y_i \in K$ s.t.\ $d(x, y_i) < \frac{1}{i}$. Define $E = \{y_i \mid i \in \mathbb{N}\}$. Observe that $E$ is an infinite set (since $y_i \neq x$ and $d(x,y_i) \to 0$). By limit point compactness of $K$, $E$ has a limit point $z \in K$. In particular, note that $x \neq z$, since $x \notin K$. Choose $i_0 > \frac{2}{d(x,z)}$. Then, for $i \geq i_0$, we have that
+\[
+d(y_i, z) \geq d(x,z) - d(x, y_i) > \tfrac{1}{2} d(x,z).
+\]
+So $B_{d(x,z)/2}(z)$ contains only the finitely many points $y_1,\dots,y_{i_0-1}$ of $E$, and shrinking the radius below their distances to $z$ leaves no point of $E \setminus \{z\}$. Therefore $z$ cannot be a limit point of $E$, which is a contradiction.
+
+\emph{Boundedness:} Suppose, for contradiction, that $K \subseteq \mathbb{R}^n$ is unbounded. Fix $y_0 \in K$. Then, $\exists y_i \in K$ s.t.\ $d(y_0, y_i) \geq i$, $\forall i \in \mathbb{N}$. Let $E = \{y_i \mid i \in \mathbb{N}\}$. Then $E$ is infinite. By limit point compactness of $K$, $E$ has a limit point $z \in K$. However, for $i_0 > d(y_0, z) + 1$ and for $i \geq i_0$, we have
+\[
+d(y_i, z) \geq d(y_i, y_0) - d(z, y_0) \geq i - d(z, y_0) > 1.
+\]
+Thus, $d(y_i, z) > 1$ for all $i \geq i_0$, so as above, $z$ fails to be a limit point of $E$, which is a contradiction.
+\end{proof}
