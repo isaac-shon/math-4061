@@ -1,0 +1,607 @@
+\chapter{Sequences and Series}\label{ch:sequences-and-series}
+
+\section{Sequences and convergence}
+
+\begin{definition}[Sequence]
+Let $(X,d)$ be a metric space. A map $f\colon\N\to X$ is called a \emph{sequence}.
+We often write $\{x_n\}_{n\in\N}$, $x_n=f(n)$. A sequence is \emph{bounded} if
+$E=\{x_n \mid n\in\N\}$ is bounded.
+
+(Bounded: $E\subseteq B_\eps(x)$ for some $x\in X$ and $\eps>0$.)
+\end{definition}
+
+\begin{definition}[Convergence of sequences]
+Let $x\in X$. A sequence $\{x_n\}_{n\in\N}$ is said to \emph{converge to $x$} for
+$n\to\infty$ (i.e., $\lim_{n\to\infty}x_n=x$) if
+\[
+  \boxed{\;\forall\eps>0,\ \exists N\in\N \text{ s.t. } \forall n\ge N,\ d(x_n,x)<\eps.\;}
+\]
+\end{definition}
+
+\begin{example}
+\emph{Claim:} $\displaystyle\lim_{n\to\infty}\Big(1+\frac1n\Big)=1$.
+\end{example}
+
+\begin{proof}
+Fix $\eps>0$. Let $N\in\N$ be such that $\frac1N<\eps$, which exists by the
+Archimedean property. Then, $\forall n\ge N$, $\frac1n\le\frac1N<\eps$
+$\implies \frac1n<\eps$. We have that
+\[
+  d(x_n,1)=\left\lvert\frac1n+1-1\right\rvert=\left\lvert\frac1n\right\rvert
+  =\frac1n\le\frac1N<\eps. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Uniqueness of limits]\label{prop:limit-unique}
+If $x_n\to x$ and $x_n\to y$ for $n\to\infty$, then $x=y$.
+\[
+  \Big(\lim_{n\to\infty}x_n=x \text{ and } \lim_{n\to\infty}x_n=y \implies x=y\Big).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $\eps>0$. Then, $\exists N,M\in\N$ s.t.\ $d(x_n,x)<\eps$ for $n\ge N$ and
+$d(x_n,y)<\eps$ for $n\ge M$. For $n\ge\max\{N,M\}$, we have:
+\[
+  d(x,y)\le d(x,x_n)+d(x_n,y)<\eps+\eps=2\eps
+\]
+$\implies d(x,y)<2\eps$ $\forall\eps>0$. Since this holds $\forall\eps>0$,
+$d(x,y)=0$, i.e., $x=y$.
+\end{proof}
+
+\begin{proposition}[Convergent sequences are bounded]\label{prop:convergent-bounded}
+Let $\{x_n\}_{n\in\N}$ be a sequence that converges, i.e., $\lim_{n\to\infty}x_n=x$,
+where $x\in X$. Then $\{x_n\}_{n\in\N}$ is bounded.
+\end{proposition}
+
+\begin{proof}
+By convergence of $\{x_n\}_{n\in\N}$ (taking $\eps=1$), $\exists N\in\N$ s.t.\
+$\forall n\ge N$, $d(x_n,x)<1$. Let
+\[
+  s=\max_{n<N}d(x_n,x).
+\]
+Then, we have that $E=\{x_n \mid n\in\N\}$ satisfies $E\subseteq B_{s+1}(x)$.
+Thus $\{x_n\}_{n\in\N}$ is bounded.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,
+    tail/.style={circle, fill=catblue, inner sep=1.4pt},
+    early/.style={circle, fill=catorange, inner sep=1.6pt}]
+  % outer ball B_{s+1}(x), radius s+1 = 3.61
+  \draw[densely dashed, gray] (0,0) circle (3.61);
+  \node[gray, font=\small, anchor=south east] at (140:3.65) {$B_{s+1}(x)\supseteq E$};
+  % inner ball B_1(x)
+  \draw[catblue, line width=0.8pt] (0,0) circle (1);
+  \draw[catblue] (0,0) -- (-35:1) node[midway, below left, font=\small] {$1$};
+  % tail terms x_n, n >= N, inside B_1(x)
+  \foreach \p in {(0.32,0.41),(-0.55,0.32),(-0.2,-0.62),(0.12,0.7),
+                  (-0.66,-0.18),(0.52,0.08),(-0.12,-0.32),(-0.3,0.62),(-0.45,-0.55)}
+    \node[tail] at \p {};
+  % early terms x_n, n < N
+  \node[early] (far) at (2.2,1.4) {};
+  \node[early] at (-1.6,-0.9) {};
+  \node[early] at (1.5,-1.2) {};
+  \node[early] at (-1.2,1.5) {};
+  % s = largest distance from x among the early terms
+  \draw[catorange, line width=0.8pt] (0,0) -- (far)
+    node[midway, above left, font=\small, text=black] {$s$};
+  % the limit x
+  \fill (0,0) circle (1.8pt) node[above left, inner sep=1.5pt, font=\small] {$x$};
+  % key
+  \node[tail, label={[font=\small]right:{$x_n$, $n\ge N$}}] at (-2.2,-4.3) {};
+  \node[early, label={[font=\small]right:{$x_n$, $n<N$}}] at (0.6,-4.3) {};
+\end{tikzpicture}
+\caption{Proof of Proposition~\ref{prop:convergent-bounded}. The tail $x_n$
+($n\ge N$) lies in $B_1(x)$; the finitely many earlier terms lie within distance $s$
+of $x$. So every term lies in $B_{s+1}(x)$.}
+\label{fig:convergent-bounded}
+\end{figure}
+
+\section{Monotonic sequences}
+
+Monotonic sequences often have nice properties. The sequence $1+\frac1n$ is an
+example of one such sequence.
+
+\begin{definition}[Monotonic sequence]
+Let $\{x_n\}_{n\in\N}$ be a sequence in $\R$. We say that $\{x_n\}_{n\in\N}$ is
+\emph{monotonically increasing} if $\forall n\in\N$, $x_{n+1}\ge x_n$. Likewise, we
+say that the sequence $\{x_n\}_{n\in\N}$ is \emph{monotonically decreasing} if
+$x_{n+1}\le x_n$ $\forall n\in\N$.
+\end{definition}
+
+\begin{theorem}[Monotone Convergence Theorem]\label{thm:monotone-convergence}
+If $\{x_n\}_{n\in\N}$ is a \emph{bounded} and \emph{monotonic} sequence in $\R$, then
+$\{x_n\}_{n\in\N}$ is a convergent sequence, i.e., $\lim_{n\to\infty}x_n=x$ for some
+$x\in\R$.
+\end{theorem}
+
+\begin{proof}
+Let $\{x_n\}_{n\in\N}$ be a monotonically (increasing) sequence in $\R$ that is
+bounded. Let $E=\{x_n \mid n\in\N\}$. Since the sequence is bounded, we know that
+$x=\sup E$ exists. Hence, $\forall\eps>0$, $\exists x_N\in E$ s.t.\
+\[
+  0\le x-x_N<\eps.
+\]
+Then, for $n\ge N$, by monotonicity of $\{x_n\}$ (and $x_n\le x$),
+\[
+  0\le x-x_n\le x-x_N<\eps \implies \lvert x-x_n\rvert<\eps.
+\]
+Thus, $d(x,x_n)<\eps$ for all $n\ge N$, i.e., $\lim_{n\to\infty}x_n=x$ exists. The
+decreasing case is analogous, using $\inf E$.
+\end{proof}
+
+\section{Cauchy sequences}
+
+\begin{definition}[Cauchy sequence]
+Let $(X,d)$ be a metric space. A sequence $\{x_n\}_{n\in\N}$ is said to be a
+\emph{Cauchy sequence} if:
+\[
+  \boxed{\;\forall\eps>0,\ \exists N\in\N \text{ s.t. } d(x_n,x_m)<\eps,
+  \ \forall n,m\ge N.\;}
+\]
+$\implies$ This is only about how close subsequent terms are to each other. This is
+\emph{not} about convergence.
+\end{definition}
+
+\begin{proposition}[All convergent sequences are Cauchy]\label{prop:convergent-cauchy}
+Let $(X,d)$ be a metric space, and suppose $\{x_n\}_{n\in\N}$ is a convergent
+sequence. Then, $\{x_n\}_{n\in\N}$ is a Cauchy sequence.
+\end{proposition}
+
+\begin{proof}
+By convergence, we know that for some $x\in X$, $\lim_{n\to\infty}x_n=x$. Then,
+$\forall\eps>0$, $\exists N\in\N$ s.t.\ $d(x_n,x)<\eps$ $\forall n\ge N$. Then, for any
+$n,m\ge N$,
+\[
+  d(x_n,x_m)\le d(x_n,x)+d(x_m,x)<\eps+\eps=2\eps
+\]
+$\implies d(x_n,x_m)<2\eps$ $\forall\eps>0$. Hence, the sequence is a Cauchy sequence.
+\end{proof}
+
+\begin{remark}
+Above we have shown that $\lim_{n\to\infty}x_n=x \implies x_n$ Cauchy.
+\textsc{However}, Cauchy $\nRightarrow \lim_{n\to\infty}x_n=x$. $\bigstar$
+\end{remark}
+
+\begin{definition}[Diameter]
+Let $(X,d)$ be a metric space, and $E\subseteq X$. Further define the set
+$S=\{d(p,q) \mid p,q\in E\}$. We say that the \emph{diameter of $E$} is
+$\operatorname{diam}E:=\sup S$.
+\end{definition}
+
+\begin{remark}
+It is clear that if $\{x_n\}_{n\in\N}$ is a sequence in $X$, and $E_N$ consists of the
+points $x_N,x_{N+1},\dots$, then
+\[
+  \{x_n\}_{n\in\N} \text{ Cauchy} \iff \lim_{N\to\infty}\operatorname{diam}E_N=0.
+\]
+We will prove ($\Rightarrow$) shortly (Proposition~\ref{prop:cauchy-diam}).
+\end{remark}
+
+\begin{proposition}[Diameter of a set and of its closure]\label{prop:diam-closure}
+Let $(X,d)$ be a metric space, and let $E\subseteq X$ be a bounded subset of $X$. Then,
+\[
+  \operatorname{diam}E=\operatorname{diam}\overline{E}.
+\]
+\end{proposition}
+
+\begin{proof}
+($\le$) Since $E\subseteq\overline{E}$, it is clear that
+$\operatorname{diam}E\le\operatorname{diam}\overline{E}$.
+
+\medskip
+($\ge$) Fix $\eps>0$. Let $p,q\in\overline{E}$. By the definition of $\overline{E}$, we
+know that there exist $p',q'\in E$ s.t.\ $d(p,p')<\eps$ and $d(q,q')<\eps$. By the
+triangle inequality, we have that
+\[
+  d(p,q)\le d(p,p')+d(p',q')+d(q',q)<\eps+d(p',q')+\eps=2\eps+d(p',q')
+\]
+$\implies d(p,q)<2\eps+d(p',q')\le 2\eps+\operatorname{diam}E$. Taking the sup over
+$p,q\in\overline{E}$, $\operatorname{diam}\overline{E}\le\operatorname{diam}E+2\eps$.
+Since this holds $\forall\eps>0$,
+$\operatorname{diam}\overline{E}\le\operatorname{diam}E$.
+
+\medskip
+Since $\operatorname{diam}E\le\operatorname{diam}\overline{E}$ and
+$\operatorname{diam}\overline{E}\le\operatorname{diam}E$,
+$\operatorname{diam}E=\operatorname{diam}\overline{E}$.
+\end{proof}
+
+\begin{proposition}\label{prop:cauchy-bounded}
+Any Cauchy sequence is bounded.
+\end{proposition}
+
+\begin{proof}
+Let $\{x_n\}_{n\in\N}$ be a Cauchy sequence. Then, $\forall\eps>0$, we have that
+$\exists N\in\N$ s.t.\ $d(x_n,x_m)<\eps$ $\forall n,m\ge N$. Fix $\eps=1$. Then
+$\exists N\in\N$ s.t.\ $d(x_n,x_N)<1$ $\forall n\ge N$. Next, define
+\[
+  r=\max_{m<N}d(x_m,x_N).
+\]
+Then, for $m<N$, $d(x_m,x_N)\le r<r+1$. For $n\ge N$, we have that
+$d(x_n,x_N)<1\le r+1$. Thus,
+\[
+  B_{r+1}(x_N)\supseteq\{x_n \mid n\in\N\},
+\]
+completing the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:cauchy-diam}
+Let $\{x_n\}_{n\in\N}$ be a Cauchy sequence, and let $E_N=\{x_n \mid n\ge N\}$. Then,
+\[
+  \lim_{N\to\infty}\operatorname{diam}E_N
+  =\lim_{N\to\infty}\operatorname{diam}\overline{E_N}=0.
+\]
+\end{proposition}
+
+\begin{proof}
+Each $E_N$ is bounded (Proposition~\ref{prop:cauchy-bounded}), so since
+$\operatorname{diam}E_N=\operatorname{diam}\overline{E_N}$
+(Proposition~\ref{prop:diam-closure}), we know that
+$\lim_{N\to\infty}\operatorname{diam}E_N=\lim_{N\to\infty}\operatorname{diam}\overline{E_N}$.
+We now show that $\lim_{N\to\infty}\operatorname{diam}E_N=0$.
+
+First, fix $\eps>0$. Then, $\exists N\in\N$ s.t.\ $d(x_n,x_m)<\eps$
+$\forall n,m\ge N$. Since $\{x_n\}_{n\in\N}$ is Cauchy,
+$\operatorname{diam}E_N\le\eps$. Moreover, we know that $E_{N'}\subseteq E_M$ for
+$N'\ge M$. Therefore $\operatorname{diam}E_{N'}\le\operatorname{diam}E_M$, so
+$\operatorname{diam}E_{N'}\le\eps$ for all $N'\ge N$. Hence
+$\operatorname{diam}E_N\to 0$ as $N\to\infty$, i.e.,
+\[
+  \lim_{N\to\infty}\operatorname{diam}E_N=0. \qedhere
+\]
+\end{proof}
+
+\section{Completeness}
+
+\begin{definition}[Complete metric space]
+Let $(X,d)$ be a metric space. We call the metric space $(X,d)$ \emph{complete} if
+every Cauchy sequence in the space converges.
+\end{definition}
+
+For example, the rationals $\Q$ with the usual metric $d(x,y)=\lvert x-y\rvert$ are
+not complete. Consider the decimal expansion of $\pi$:
+\[
+  x_1=3,\quad x_2=3.1,\quad x_3=3.14,\quad x_4=3.141,\quad x_5=3.1415,\quad\dots
+\]
+Clearly this sequence is Cauchy. But it fails to converge in $\Q$, as $\pi\notin\Q$.
+
+\begin{theorem}[Compact spaces are complete]\label{thm:compact-complete}
+Let $(X,d)$ be a metric space, where $X$ is a compact set. Then $(X,d)$ is complete.
+\end{theorem}
+
+\begin{proof}
+Let $\{x_n\}_{n\in\N}$ be a Cauchy sequence in $X$, where $(X,d)$ is a compact metric
+space. Define $E_N=\{x_n \mid n\ge N\}$. Then, $\overline{E_N}$ is a closed subset of
+$X$. Since $\overline{E_N}$ is a closed subset of a compact set, it is also compact.
+Moreover, $\overline{E_{N+1}}\subseteq\overline{E_N}$, $\forall N\in\N$.
+
+By the Cantor Intersection Theorem,
+\[
+  L=\bigcap_{N=1}^{\infty}\overline{E_N}\ne\varnothing.
+\]
+Let $x,y\in L$, i.e., $x,y\in\overline{E_N}$ $\forall N\in\N$. Thus, $\forall N\in\N$,
+$d(x,y)\le\operatorname{diam}\overline{E_N}$. Since
+$\operatorname{diam}\overline{E_N}\to 0$ for $N\to\infty$
+(Proposition~\ref{prop:cauchy-diam}), $x=y$ $\implies$ $L=\{x\}$ (a singleton set).
+
+We claim that $\lim_{n\to\infty}x_n=x$. Fix $\eps>0$ and choose $N$ with
+$\operatorname{diam}\overline{E_N}<\eps$. Since $x\in\overline{E_N}$ and
+$x_n\in\overline{E_N}$ for $n\ge N$, we know that
+$d(x_n,x)\le\operatorname{diam}\overline{E_N}<\eps$ for $n\ge N$. Therefore, by
+definition, the Cauchy sequence converges to $x$. Since $\{x_n\}_{n\in\N}$ was
+arbitrary, $(X,d)$ is complete.
+\end{proof}
+
+A direct consequence of this is that $(\R^k,d)$ is a complete metric space.
+
+\begin{theorem}\label{thm:Rk-complete}
+$(\R^k,d)$ is complete.
+\end{theorem}
+
+\begin{proof}
+Let $\{x_n\}_{n\in\N}$ be a Cauchy sequence in $\R^k$. Define
+$E_1=\{x_n \mid n\in\N\}$, where $\overline{E_1}$ is a closed subset of $\R^k$. Since
+Cauchy sequences are bounded (Proposition~\ref{prop:cauchy-bounded}),
+$\overline{E_1}$ is closed and bounded. By Heine--Borel, $\overline{E_1}$ is compact.
+Since $E_1\subseteq\overline{E_1}$, $\{x_n\}_{n\in\N}$ is a Cauchy sequence in the
+compact metric space $\overline{E_1}$, so it converges to some
+$x\in\overline{E_1}\subseteq\R^k$ (Theorem~\ref{thm:compact-complete}). Since
+$\{x_n\}_{n\in\N}$ was arbitrary, this holds for every Cauchy sequence. Thus $\R^k$ is
+complete.
+\end{proof}
+
+\section{Subsequences}
+
+\begin{definition}[Subsequence]
+Let $\{x_n\}_{n\in\N}$ be a sequence in the metric space $(X,d)$. Let
+$n_1<n_2<n_3<\cdots$ be an infinite subset of $\N$. We call $\{x_{n_i}\}_{i\in\N}$ a
+\emph{subsequence} of the sequence $\{x_n\}_{n\in\N}$.
+\end{definition}
+
+If the subsequence $\{x_{n_i}\}_{i\in\N}$ converges, then its limit is called a
+\emph{subsequential limit}.
+
+\begin{definition}[Sequential compactness]
+Let $(X,d)$ be a metric space. $X$ is said to be \emph{sequentially compact} if every
+sequence has a convergent subsequence.
+\end{definition}
+
+\begin{theorem}[Limit point compact $\Rightarrow$ sequentially compact]%
+\label{thm:lpc-seq-compact}
+Let $(X,d)$ be a limit point compact metric space. Then $X$ is sequentially compact.
+\end{theorem}
+
+\begin{proof}
+Let $(X,d)$ be a limit point compact metric space. Then every infinite subset of $X$
+has a limit point in $X$.
+
+Let $\{x_n\}_{n\in\N}$ be a sequence in $X$. Then $E=\{x_n \mid n\in\N\}\subseteq X$.
+If $E$ is finite, then $\exists x\in E$ s.t.\ $x_n=x$ for infinitely many natural
+numbers $n\in\N$. Hence we have a convergent (constant) subsequence.
+
+Suppose then that $E$ is infinite. By limit point compactness of $X$, there exists
+$x\in X$ that is a limit point of $E$. Then, $\forall\eps>0$, $\exists x_n\in E$ s.t.\
+$d(x_n,x)<\eps$; in fact every such ball contains infinitely many points of $E$.
+
+For $\eps=\frac1i$, this becomes: for each $i\in\N$,
+$\exists x_{n_i}\in E\setminus\{x\}$ s.t.\ $d(x_{n_i},x)<\eps=\frac1i$, and we may
+choose $n_i>n_{i-1}$. This yields a subsequence $\{x_{n_i}\}_{i\in\N}$ of the sequence
+$\{x_n\}_{n\in\N}$. Moreover, $\lim_{i\to\infty}x_{n_i}=x$.
+\end{proof}
+
+\begin{theorem}[Bolzano--Weierstrass]\label{thm:bolzano-weierstrass}
+Let $\{x_n\}_{n\in\N}$ be a bounded sequence in $\R^k$. Then, $\{x_n\}_{n\in\N}$ has a
+convergent subsequence.
+\end{theorem}
+
+\begin{proof}
+$\{x_n\}_{n\in\N}$ bounded $\implies$ $E=\{x_n \mid n\in\N\}$ bounded. Therefore,
+$\overline{E}$ is closed and bounded $\implies$ $\overline{E}$ compact by Heine--Borel.
+Further, by Heine--Borel, $\overline{E}$ is limit point compact $\implies$
+$\overline{E}$ is sequentially compact (Theorem~\ref{thm:lpc-seq-compact})
+$\implies$ $\{x_n\}_{n\in\N}$, a sequence in $\overline{E}$, has a convergent
+subsequence.
+\end{proof}
+
+\section{Series}
+
+\begin{definition}[Convergence of a series]
+Let $\{a_n\}_{n\in\N}$ be a sequence in $\R$ or $\mathbb{C}$. The \emph{partial sums}
+of the series $\sum_{n=0}^{\infty}a_n$ are $S_N=\sum_{n=0}^{N}a_n$. The series
+\emph{converges} if $\{S_N\}_{N\in\N}$ converges, and we then write
+$\sum_{n=0}^{\infty}a_n=\lim_{N\to\infty}S_N$. Otherwise the series \emph{diverges}.
+\end{definition}
+
+\noindent\important
+
+\begin{theorem}[Cauchy criterion for series]\label{thm:cauchy-criterion}
+Let $\{a_n\}_{n\in\N}$ be a sequence in $\R$ or $\mathbb{C}$. Then,
+\[
+  \boxed{\;\sum_{n=0}^{\infty}a_n \text{ converges} \iff
+  \forall\eps>0,\ \exists N\in\N \text{ s.t. }
+  \left\lvert\sum_{k=m}^{n}a_k\right\rvert<\eps \quad \forall n\ge m\ge N.\;}
+\]
+\end{theorem}
+
+\begin{proof}
+The key observation is that a block of consecutive terms is a difference of partial
+sums: for $n\ge m\ge 1$,
+\[
+  \sum_{k=m}^{n}a_k=S_n-S_{m-1}.
+\]
+So the condition on the right says exactly that $\{S_N\}_{N\in\N}$ is a Cauchy
+sequence.
+
+($\Rightarrow$) If $\sum_{n=0}^{\infty}a_n$ converges, then $\{S_N\}$ converges, so it
+is Cauchy (Proposition~\ref{prop:convergent-cauchy}). Fix $\eps>0$. Then
+$\exists N_0\in\N$ s.t.\ $\lvert S_n-S_{m'}\rvert<\eps$ $\forall n,m'\ge N_0$. Let
+$N=N_0+1$. For $n\ge m\ge N$, we have $m-1\ge N_0$, so
+\[
+  \left\lvert\sum_{k=m}^{n}a_k\right\rvert=\lvert S_n-S_{m-1}\rvert<\eps.
+\]
+
+($\Leftarrow$) Fix $\eps>0$ and take $N$ as in the assumption. For $n>m\ge N$,
+\[
+  \lvert S_n-S_m\rvert=\left\lvert\sum_{k=m+1}^{n}a_k\right\rvert<\eps,
+\]
+since $n\ge m+1\ge N$. Hence $\{S_N\}$ is a Cauchy sequence in $\R$ (or in
+$\mathbb{C}$, which is $\R^2$ with the same distance $\lvert z-w\rvert$). Since $\R^k$
+is complete (Theorem~\ref{thm:Rk-complete}), $\{S_N\}$ converges, i.e.,
+$\sum_{n=0}^{\infty}a_n$ converges.
+\end{proof}
+
+\begin{remark}
+Taking $n=m$ in the criterion gives $\lvert a_n\rvert<\eps$ for $n\ge N$, so the terms
+of a convergent series must tend to $0$ (Proposition~\ref{prop:terms-to-zero}). The
+criterion lets us prove convergence \emph{without knowing the value of the sum}.
+\end{remark}
+
+\begin{proposition}[Geometric series]\label{prop:geometric}
+The \emph{geometric series} $\sum_{n=0}^{\infty}x^n$ converges for $\lvert x\rvert<1$
+and diverges for $\lvert x\rvert\ge 1$. For $\lvert x\rvert<1$,
+\[
+  \sum_{n=0}^{\infty}x^n=\frac{1}{1-x}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $S_N=\sum_{n=0}^{N}x^n$. We first claim that $\forall x\ne 1$ and
+$\forall N\in\N$,
+\[
+  S_N=\frac{1-x^{N+1}}{1-x}.
+\]
+We prove the claim by induction.
+
+\emph{Base case ($N=0$):} Then, $S_0=x^0=1=\frac{1-x^{0+1}}{1-x}$.
+
+\emph{Inductive step:} Assume that $S_N=\frac{1-x^{N+1}}{1-x}$. Then, we have that
+\begin{align*}
+  \sum_{n=0}^{N+1}x^n &= \sum_{n=0}^{N}x^n+x^{N+1}
+  = \frac{1-x^{N+1}}{1-x}+\frac{x^{N+1}(1-x)}{1-x}\\
+  &= \frac{1-x^{N+1}+x^{N+1}-x^{(N+1)+1}}{1-x}
+  = \frac{1-x^{(N+1)+1}}{1-x} = S_{N+1},
+\end{align*}
+which completes the induction.
+
+For $\lvert x\rvert\ge 1$, $x\ne1$, the sequence $x^{N+1}$ does not converge, so
+\[
+  \lim_{N\to\infty}S_N=\lim_{N\to\infty}\frac{1-x^{N+1}}{1-x}
+\]
+does not exist, and the series diverges. For $x=1$, $S_N=N+1\to\infty$ diverges too.
+
+For $\lvert x\rvert<1$, $x^{N+1}\to 0$, so
+\[
+  \lim_{N\to\infty}S_N=\lim_{N\to\infty}\frac{1-x^{N+1}}{1-x}=\frac{1}{1-x}. \qedhere
+\]
+\end{proof}
+
+\section{Absolute convergence}
+
+\begin{definition}[Absolute convergence]
+A series $\sum_{n=0}^{\infty}a_n$ is \emph{absolutely convergent} if
+$\sum_{n=0}^{\infty}\lvert a_n\rvert$ converges.
+\end{definition}
+
+\begin{remark}
+$\sum_{n=1}^{\infty}(-1)^n\frac1n$ converges but is not absolutely convergent, as
+\[
+  \sum_{n=1}^{\infty}\left\lvert(-1)^n\frac1n\right\rvert=\sum_{n=1}^{\infty}\frac1n
+\]
+is the harmonic series, which diverges.
+\end{remark}
+
+\begin{proposition}\label{prop:abs-conv}
+If $\sum_{n=1}^{\infty}a_n$ converges absolutely, i.e.,
+$\sum_{n=1}^{\infty}\lvert a_n\rvert$ converges, then $\sum_{n=1}^{\infty}a_n$ also
+converges.
+\end{proposition}
+
+\begin{proof}
+Fix $\eps>0$. By the Cauchy criterion (Theorem~\ref{thm:cauchy-criterion}),
+$\exists N\in\N$ s.t.\
+\[
+  \left\lvert\sum_{k=m}^{n}\lvert a_k\rvert\right\rvert<\eps
+  \quad\text{for } n\ge m\ge N.
+\]
+This implies that
+\[
+  \left\lvert\sum_{k=m}^{n}a_k\right\rvert
+  \le\left\lvert\sum_{k=m}^{n}\lvert a_k\rvert\right\rvert<\eps.
+\]
+By the Cauchy criterion once again, $\sum_{k=1}^{\infty}a_k$ converges.
+\end{proof}
+
+\begin{proposition}\label{prop:terms-to-zero}
+Let $\sum_{n=0}^{\infty}a_n$ be a convergent series. Then,
+$\lim_{n\to\infty}a_n=0$. If $a_n\not\to 0$ for $n\to\infty$, then
+$\sum_{n=0}^{\infty}a_n$ diverges.
+\end{proposition}
+
+\begin{proof}
+By convergence of $\sum_{n=0}^{\infty}a_n$, the Cauchy criterion (Theorem~\ref{thm:cauchy-criterion}) tells us that, after
+fixing $\eps>0$, $\exists N\in\N$ s.t.\
+$\left\lvert\sum_{k=m}^{n}a_k\right\rvert<\eps$ for all $n\ge m\ge N$. Choosing
+$n=m\ge N$, we have $\lvert a_n\rvert<\eps$. Hence $\lim_{n\to\infty}a_n=0$.
+\end{proof}
+
+\begin{proposition}[Boundedness of partial sums $S_n$]\label{prop:partial-sums-bounded}
+Let $\{a_n\}_{n\in\N}$ be a sequence in $\R$ where $a_n\ge 0$ $\forall n\in\N$. Then,
+\[
+  \sum_{n=1}^{\infty}a_n \text{ converges} \iff S_n \text{ bounded}.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $a_n\ge 0$ $\forall n\in\N$, $S_n=\sum_{k=1}^{n}a_k$ is monotonically
+increasing. By the Monotone Convergence Theorem
+(Theorem~\ref{thm:monotone-convergence}), if $\{S_n\}$ is bounded,
+$\sum_{n=1}^{\infty}a_n$ converges. Otherwise, it diverges, since convergent sequences
+are bounded (Proposition~\ref{prop:convergent-bounded}).
+\end{proof}
+
+\begin{corollary}[Comparison test]\label{cor:comparison}
+Let $\{a_n\}_{n\in\N}$, $\{b_n\}_{n\in\N}$ be sequences in $\mathbb{C}$. Then the
+following hold:
+\begin{enumerate}[label=(\roman*)]
+  \item If $\sum_{n=1}^{\infty}a_n$ converges absolutely and
+  $\lvert b_n\rvert\le\lvert a_n\rvert$, then $\sum_{n=1}^{\infty}b_n$ is absolutely
+  convergent as well.
+  \item If $\sum_{n=1}^{\infty}\lvert a_n\rvert$ diverges and
+  $\lvert b_n\rvert\ge\lvert a_n\rvert$, then $\sum_{n=1}^{\infty}\lvert b_n\rvert$
+  diverges.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) Fix $\eps>0$. Since $\sum_{n=1}^{\infty}\lvert a_n\rvert$ converges, by the Cauchy
+criterion (Theorem~\ref{thm:cauchy-criterion}), $\exists N\in\N$ s.t.\ $\sum_{k=m}^{n}\lvert a_k\rvert\le\eps$ for all
+$n\ge m\ge N$. Then,
+\[
+  \left\lvert\sum_{k=m}^{n}b_k\right\rvert\le\sum_{k=m}^{n}\lvert b_k\rvert
+  \le\sum_{k=m}^{n}\lvert a_k\rvert\le\eps.
+\]
+By the Cauchy criterion, $\sum_{n=1}^{\infty}\lvert b_n\rvert$ converges, i.e.,
+$\sum_{n=1}^{\infty}b_n$ converges absolutely (and hence converges, by
+Proposition~\ref{prop:abs-conv}).
+
+\medskip
+(ii) If $\sum_{n=1}^{\infty}\lvert b_n\rvert$ converged, then
+$\sum_{n=1}^{\infty}\lvert a_n\rvert$ would converge by (i), which is a contradiction.
+\end{proof}
+
+\section{The ratio test}
+
+\begin{theorem}[Ratio test]\label{thm:ratio-test}
+Let $\{a_n\}_{n\in\N}$ be a sequence in $\mathbb{C}\setminus\{0\}$. Then the following
+hold:
+\begin{enumerate}[label=(\roman*)]
+  \item If $\displaystyle\limsup_{n\to\infty}\left\lvert\frac{a_{n+1}}{a_n}\right\rvert<1$,
+  then $\sum_{n=0}^{\infty}a_n$ converges.
+  \item If $\displaystyle\left\lvert\frac{a_{n+1}}{a_n}\right\rvert\ge 1$ for all
+  $n\ge n_0$ (for some $n_0$), then $\sum_{n=0}^{\infty}a_n$ diverges. In particular,
+  this holds if
+  $\displaystyle\liminf_{n\to\infty}\left\lvert\frac{a_{n+1}}{a_n}\right\rvert>1$.
+\end{enumerate}
+If $\displaystyle\limsup_{n\to\infty}\left\lvert\frac{a_{n+1}}{a_n}\right\rvert=1$, we
+cannot draw any conclusions.
+\end{theorem}
+
+\begin{proof}
+(i) If $\limsup_{n\to\infty}\left\lvert\frac{a_{n+1}}{a_n}\right\rvert<1$, then
+$\exists q<1$ and some $N\in\N$ s.t.\ $\forall n\ge N$,
+$\left\lvert\frac{a_{n+1}}{a_n}\right\rvert\le q$. In particular,
+$\lvert a_{N+1}\rvert\le q\lvert a_N\rvert$,
+$\lvert a_{N+2}\rvert\le q\lvert a_{N+1}\rvert\le q^2\lvert a_N\rvert$, etc. In fact,
+$\forall n\ge N$, we have $\lvert a_n\rvert\le\lvert a_N\rvert q^{n-N}$. Let
+\[
+  b_n=\begin{cases}
+    \lvert a_n\rvert & \text{for } n<N,\\
+    \lvert a_N\rvert q^{n-N} & \text{for } n\ge N.
+  \end{cases}
+\]
+Then, $\forall n\in\N$, $\lvert a_n\rvert\le\lvert b_n\rvert$. Moreover,
+$\sum_{n=0}^{\infty}b_n$ converges (a geometric series with ratio $q<1$, plus finitely
+many terms; Proposition~\ref{prop:geometric}) $\implies$ $\sum_{n=0}^{\infty}a_n$
+converges (Corollary~\ref{cor:comparison}).
+
+\medskip
+(ii) If $\lvert a_{n+1}\rvert\ge\lvert a_n\rvert$ for $n\ge n_0$, then
+$\lvert a_n\rvert\ge\lvert a_{n_0}\rvert>0$ for all $n\ge n_0$, so we cannot have
+$a_n\to 0$. So $\sum_{n=0}^{\infty}a_n$ diverges
+(Proposition~\ref{prop:terms-to-zero}).
+\end{proof}
+
+\section{Power series}
+
+\begin{definition}[Power series]
+Let $\{a_n\}_{n\in\N}$ be a sequence in $\mathbb{C}$. Then,
+\[
+  \sum_{n=0}^{\infty}a_nz^n, \qquad z\in\mathbb{C},
+\]
+is called a \emph{power series}. Let $\rho$ be the largest value (possibly
+$\rho=\infty$) s.t.\ $\sum_{n=0}^{\infty}a_nz^n$ converges for $\lvert z\rvert<\rho$.
+Then $\rho$ is called the \emph{radius of convergence} of the power series.
+\end{definition}
