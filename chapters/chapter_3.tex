@@ -368,34 +368,48 @@ subsequence.
 
 \section{Series}
 
-\begin{definition}[Convergence of a series]
-Let $\{a_n\}_{n\in\N}$ be a sequence in $\R$ or $\mathbb{C}$. The \emph{partial sums}
-of the series $\sum_{n=0}^{\infty}a_n$ are $S_N=\sum_{n=0}^{N}a_n$. The series
-\emph{converges} if $\{S_N\}_{N\in\N}$ converges, and we then write
-$\sum_{n=0}^{\infty}a_n=\lim_{N\to\infty}S_N$. Otherwise the series \emph{diverges}.
+\begin{definition}[Series]
+Let $\{a_n\}_{n\in\N}$ be a sequence of numbers (in $\R$ or $\mathbb{C}$). Define the
+\emph{partial sums} of the sequence as:
+\[
+  S_n=\sum_{i=1}^{n}a_i=a_1+a_2+\dots+a_n.
+\]
+We say that the series $\sum_{i=1}^{\infty}a_i$ \emph{converges} if the sequence of
+partial sums converges, i.e., $\sum_{i=1}^{\infty}a_i=\lim_{n\to\infty}S_n$ converges.
 \end{definition}
+
+A necessary condition for convergence of a series $\sum_{n=1}^{\infty}a_n$ is that
+$\lim_{n\to\infty}a_n=0$ (Proposition~\ref{prop:terms-to-zero}). However, it is not
+enough. For example,
+\[
+  \sum_{n=1}^{\infty}\frac1n \text{ diverges even though } \lim_{n\to\infty}\frac1n=0.
+\]
+Automatically we know that if $S_n$ diverges, so does $\sum a_n$.
+
+To reconcile this, we rely on the \emph{Cauchy criterion}. Recall that a sequence of
+reals converges iff it is Cauchy (this is not true in every metric space, e.g.\ in
+$\Q$). We apply it to the sequence of partial sums.
 
 \noindent\important
 
 \begin{theorem}[Cauchy criterion for series]\label{thm:cauchy-criterion}
-Let $\{a_n\}_{n\in\N}$ be a sequence in $\R$ or $\mathbb{C}$. Then,
 \[
-  \boxed{\;\sum_{n=0}^{\infty}a_n \text{ converges} \iff
+  \boxed{\;\sum_{n=1}^{\infty}a_n \text{ converges} \iff
   \forall\eps>0,\ \exists N\in\N \text{ s.t. }
-  \left\lvert\sum_{k=m}^{n}a_k\right\rvert<\eps \quad \forall n\ge m\ge N.\;}
+  \left\lvert\sum_{k=m}^{n}a_k\right\rvert\le\eps \quad \forall n\ge m\ge N.\;}
 \]
 \end{theorem}
 
 \begin{proof}
-The key observation is that a block of consecutive terms is a difference of partial
-sums: for $n\ge m\ge 1$,
+A block of consecutive terms is a difference of partial sums: for $n\ge m\ge 1$ (with
+$S_0:=0$),
 \[
   \sum_{k=m}^{n}a_k=S_n-S_{m-1}.
 \]
-So the condition on the right says exactly that $\{S_N\}_{N\in\N}$ is a Cauchy
+So the condition on the right says exactly that $\{S_n\}_{n\in\N}$ is a Cauchy
 sequence.
 
-($\Rightarrow$) If $\sum_{n=0}^{\infty}a_n$ converges, then $\{S_N\}$ converges, so it
+($\Rightarrow$) If $\sum_{n=1}^{\infty}a_n$ converges, then $\{S_n\}$ converges, so it
 is Cauchy (Proposition~\ref{prop:convergent-cauchy}). Fix $\eps>0$. Then
 $\exists N_0\in\N$ s.t.\ $\lvert S_n-S_{m'}\rvert<\eps$ $\forall n,m'\ge N_0$. Let
 $N=N_0+1$. For $n\ge m\ge N$, we have $m-1\ge N_0$, so
@@ -403,20 +417,19 @@ $N=N_0+1$. For $n\ge m\ge N$, we have $m-1\ge N_0$, so
   \left\lvert\sum_{k=m}^{n}a_k\right\rvert=\lvert S_n-S_{m-1}\rvert<\eps.
 \]
 
-($\Leftarrow$) Fix $\eps>0$ and take $N$ as in the assumption. For $n>m\ge N$,
+($\Leftarrow$) Fix $\eps>0$ and take $N$ as in the assumption, applied with
+$\frac{\eps}{2}$. For $n>m\ge N$,
 \[
-  \lvert S_n-S_m\rvert=\left\lvert\sum_{k=m+1}^{n}a_k\right\rvert<\eps,
+  \lvert S_n-S_m\rvert=\left\lvert\sum_{k=m+1}^{n}a_k\right\rvert\le\frac{\eps}{2}<\eps,
 \]
-since $n\ge m+1\ge N$. Hence $\{S_N\}$ is a Cauchy sequence in $\R$ (or in
+since $n\ge m+1\ge N$. Hence $\{S_n\}$ is a Cauchy sequence in $\R$ (or in
 $\mathbb{C}$, which is $\R^2$ with the same distance $\lvert z-w\rvert$). Since $\R^k$
-is complete (Theorem~\ref{thm:Rk-complete}), $\{S_N\}$ converges, i.e.,
-$\sum_{n=0}^{\infty}a_n$ converges.
+is complete (Theorem~\ref{thm:Rk-complete}), $\{S_n\}$ converges, i.e.,
+$\sum_{n=1}^{\infty}a_n$ converges.
 \end{proof}
 
 \begin{remark}
-Taking $n=m$ in the criterion gives $\lvert a_n\rvert<\eps$ for $n\ge N$, so the terms
-of a convergent series must tend to $0$ (Proposition~\ref{prop:terms-to-zero}). The
-criterion lets us prove convergence \emph{without knowing the value of the sum}.
+In particular, if $n=m$, we have $\lvert a_n\rvert\le\eps$ for $n\ge N$.
 \end{remark}
 
 \begin{proposition}[Geometric series]\label{prop:geometric}
