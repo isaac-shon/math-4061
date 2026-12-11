@@ -1,0 +1,53 @@
+\documentclass[11pt]{report}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------
+% Theorem environments
+% ---------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}{Example}[chapter]
+\newtheorem*{motexample}{Motivating Example}
+
+\theoremstyle{remark}
+\newtheorem*{note}{Note}
+
+% ---------------------------------------------------------------
+% Notation
+% ---------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Cont}{\mathscr{C}}
+\newcommand{\Cb}{\mathscr{C}_b}
+\newcommand{\Part}{\mathcal{P}}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\keybox}[1]{%
+  \begin{center}
+    \fbox{\begin{minipage}{0.92\linewidth}\vspace{0.4em}#1\vspace{0.4em}\end{minipage}}
+  \end{center}}
+
+\definecolor{seqA}{HTML}{84B9F3}
+\definecolor{seqB}{HTML}{519CED}
+\definecolor{seqC}{HTML}{257DE0}
+\definecolor{seqD}{HTML}{1B64BE}
+\definecolor{seqE}{HTML}{0E3D7E}
+\definecolor{limitcol}{HTML}{F47230}
+
+\begin{document}
+
+% INSERT CHAPTER TEX FILES HERE
+
+\end{document}
