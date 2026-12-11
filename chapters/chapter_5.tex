@@ -1,0 +1,463 @@
+\chapter{Differentiation}\label{ch:differentiation}
+
+\section{The derivative}
+
+\begin{definition}
+Let $f\colon \R \to \R$ be a function and let $x \in \R$. Let
+\[
+  \phi(t) = \frac{f(t) - f(x)}{t - x}.
+\]
+We say that $f$ is \emph{differentiable at $x$} if
+$\displaystyle\lim_{t \to x} \phi(t)$ exists.
+The \emph{derivative} of $f$ at $x$ is
+\[
+  f'(x) = \lim_{t \to x} \phi(t).
+\]
+\end{definition}
+
+\begin{remark}
+Sometimes $\displaystyle\lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$ is used as well.
+\end{remark}
+
+\begin{theorem}
+Suppose $f\colon E \to \R$ is a function differentiable on $E$
+($\forall x \in E$, $f$ differentiable at $x$).
+If $f$ is differentiable at $x_0 \in E$, then $f$ is continuous at $x_0$.
+\end{theorem}
+
+\begin{proof}
+Since $f$ is differentiable at $x \in E$, we have that
+\[
+  \lim_{t \to x} \frac{f(t) - f(x)}{t - x} = L \quad \text{for some } L \in \R.
+\]
+For $t \in E$ s.t.\ $t \neq x$, we have that
+\[
+  f(t) - f(x) = \frac{f(t) - f(x)}{t - x} \cdot (t - x).
+\]
+Hence,
+\[
+  \lim_{t \to x} \bigl( f(t) - f(x) \bigr)
+  = \lim_{t \to x} \left( \frac{f(t) - f(x)}{t - x} \right) \cdot \lim_{t \to x} (t - x)
+  = L \cdot 0 = 0
+\]
+\[
+  \implies \lim_{t \to x} \bigl( f(t) - f(x) \bigr) = 0
+  \implies \lim_{t \to x} f(t) = f(x)
+  \implies f \text{ is continuous at } x.
+\]
+Since $x \in E$ was arbitrary, $f$ is continuous on $E$.
+\end{proof}
+
+\noindent In general, differentiability $\implies$ continuity.
+But continuity $\centernot\implies$ differentiability (e.g.\ the Cantor function).
+
+\begin{theorem}
+Let $f, g\colon [a,b] \to \R$ be functions differentiable for all $x \in [a,b]$.
+Then $(f+g)$, $(fg)$, and $(f/g)$ are differentiable at $x \in [a,b]$. Moreover,
+\begin{enumerate}[label=(\roman*)]
+  \item $(f+g)'(x) = f'(x) + g'(x)$;
+  \item $(fg)'(x) = f'(x)\,g(x) + g'(x)\,f(x)$ \hfill (product rule);
+  \item $\displaystyle \left( \frac{f}{g} \right)'(x)
+         = \frac{f'(x)\,g(x) - g'(x)\,f(x)}{g^2(x)}$
+        \hfill (quotient rule) $(g \neq 0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(i)} Let $h = f + g$. Then $h(t) - h(x) = [f(t) - f(x)] + [g(t) - g(x)]$, so
+\begin{align*}
+  \lim_{t \to x} \frac{h(t) - h(x)}{t - x}
+  &= \lim_{t \to x} \frac{f(t) - f(x) + g(t) - g(x)}{t - x} \\
+  &= \lim_{t \to x} \frac{f(t) - f(x)}{t - x} + \lim_{t \to x} \frac{g(t) - g(x)}{t - x}
+   = f'(x) + g'(x).
+\end{align*}
+Hence, $\displaystyle h'(x) = (f+g)'(x) = \lim_{t \to x} \frac{h(t) - h(x)}{t - x} = f'(x) + g'(x)$.
+
+\medskip
+\textbf{(ii)} Let $h = f \cdot g$. Then, observe that
+\[
+  h(t) - h(x) = f(t)g(t) - f(x)g(x) = f(t)[g(t) - g(x)] + g(x)[f(t) - f(x)],
+\]
+so
+\begin{align*}
+  \lim_{t \to x} \frac{h(t) - h(x)}{t - x}
+  &= \lim_{t \to x} \frac{f(t)[g(t) - g(x)] + g(x)[f(t) - f(x)]}{t - x} \\
+  &= \lim_{t \to x} \frac{f(t)[g(t) - g(x)]}{t - x}
+   + \lim_{t \to x} \frac{g(x)[f(t) - f(x)]}{t - x} \\
+  &= f(x)\,g'(x) + g(x)\,f'(x),
+\end{align*}
+since $f(t) \to f(x)$ as $t \to x$.
+
+\medskip
+\textbf{(iii)} Let $h = f/g$, $g \neq 0$. Then
+\[
+  \frac{h(t) - h(x)}{t - x}
+  = \frac{1}{g(t)\,g(x)}
+    \left[ g(x) \frac{f(t) - f(x)}{t - x} - f(x) \frac{g(t) - g(x)}{t - x} \right].
+\]
+So
+\begin{align*}
+  \lim_{t \to x} \frac{h(t) - h(x)}{t - x}
+  &= \lim_{t \to x} \frac{1}{g(t)\,g(x)}
+     \left[ g(x) \frac{f(t) - f(x)}{t - x} - f(x) \frac{g(t) - g(x)}{t - x} \right] \\
+  &= \frac{1}{g^2(x)} \bigl[ g(x)\,f'(x) - f(x)\,g'(x) \bigr] \\
+  &= \frac{f'(x)\,g(x) - g'(x)\,f(x)}{g^2(x)}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Chain Rule]
+Suppose $f$ is continuous on $[a,b]$, $f'(x)$ exists at some $x \in [a,b]$,
+$g$ is defined on an interval $I$ which contains the range of $f$, and $g$ is
+differentiable at the point $f(x)$. If
+\[
+  h(t) = g(f(t)) \qquad (a \le t \le b),
+\]
+then $h$ is differentiable at $x$, and
+\[
+  h'(x) = g'(f(x)) \cdot f'(x).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $y = f(x)$. Observe that since $f$ is differentiable at $x$,
+\begin{align*}
+  f(t) - f(x) &= (t - x)\,[f'(x) + u(t)], \\
+  g(s) - g(y) &= (s - y)\,[g'(y) + v(s)],
+\end{align*}
+where $t \in [a,b]$, $s \in I$, and $\lim_{t \to x} u(t) = 0$,
+$\lim_{s \to y} v(s) = 0$. Let $s = f(t)$. Then,
+\begin{align*}
+  h(t) - h(x) = g(f(t)) - g(f(x))
+  &= [f(t) - f(x)]\,[g'(y) + v(s)] \\
+  &= (t - x)\,[f'(x) + u(t)]\,[g'(y) + v(s)].
+\end{align*}
+If $t \neq x$,
+\[
+  \frac{h(t) - h(x)}{t - x}
+  = \bigl[ g'(y) + \underbrace{v(s)}_{\to\, v(f(x)) = 0} \bigr]
+    \bigl[ f'(x) + \underbrace{u(t)}_{\to\, 0} \bigr]
+\]
+\[
+  \implies \lim_{t \to x} \frac{h(t) - h(x)}{t - x}
+  = \bigl( g'(f(x)) + 0 \bigr) \bigl( f'(x) + 0 \bigr)
+  = g'(f(x))\,f'(x). \qedhere
+\]
+\end{proof}
+
+\section{Mean value theorems}
+
+\begin{definition}[Local max./min.]
+Let $(X,d)$ be a metric space, and define the function $f\colon X \to \R$.
+We say that the point $x_0 \in X$ is a \emph{local min.}\ if
+$\exists\, \delta > 0$ s.t.\ $\forall x \in B_\delta(x_0)$, $f(x_0) \le f(x)$.
+We call this a \emph{strict local min.}\ if the inequality is proper.
+
+Likewise, we say $x_0 \in X$ is a \emph{local max.}\ if
+$\exists\, \delta > 0$ s.t.\ $\forall x \in B_\delta(x_0)$, $f(x_0) \ge f(x)$.
+Again, we call this a \emph{strict local max.}\ if the inequality is proper.
+\end{definition}
+
+\begin{theorem}
+Let $f\colon [a,b] \to \R$, and let $x_0 \in (a,b)$. If $f$ is differentiable
+at $x_0$, then $f'(x_0) = 0$ if $x_0$ is a local extremum.
+\end{theorem}
+
+\begin{proof}
+Suppose $x_0 \in (a,b)$ is a local min (w.l.o.g.). Then $\exists\, \delta > 0$
+s.t.\ $\forall x \in B_\delta(x_0)$, $f(x_0) \le f(x)$. Since
+$B_\delta(x_0) = (x_0 - \delta, x_0 + \delta)$, first take
+$x \in (x_0 - \delta, x_0)$. Then $f(x) - f(x_0) \ge 0$, $x - x_0 < 0$, so
+\[
+  \frac{f(x) - f(x_0)}{x - x_0} \le 0.
+\]
+Taking $x \to x_0$, we have $f'(x_0) \le 0$.
+
+Next, take $x \in (x_0, x_0 + \delta)$. Then $f(x) - f(x_0) \ge 0$,
+$x - x_0 > 0$, so
+\[
+  \frac{f(x) - f(x_0)}{x - x_0} \ge 0.
+\]
+Taking $x \to x_0$, we have $f'(x_0) \ge 0$.
+
+Since $f'(x_0) \le 0$ and $f'(x_0) \ge 0$, this implies that $f'(x_0) = 0$.
+A similar argument holds if $x_0$ was a local maximum.
+\end{proof}
+
+\begin{theorem}[Rolle's Theorem]
+If $f\colon [a,b] \to \R$ is a continuous function, differentiable on $(a,b)$,
+with $f(a) = f(b)$, then $\exists\, x \in (a,b)$ s.t.\ $f'(x) = 0$.
+\end{theorem}
+
+\begin{proof}
+By continuity of $f$ + compactness of $[a,b]$,
+\[
+  m = \min_{x \in [a,b]} f(x) \quad \text{and} \quad
+  M = \max_{x \in [a,b]} f(x) \quad \text{exist.}
+\]
+\begin{enumerate}[label=(\roman*)]
+  \item $m = M$. If $m = M$, then $f$ is a constant function.
+        Pick any $x \in (a,b)$. Then $f'(x) = 0$.
+  \item $m = f(a)$. Pick $x \in (a,b)$ s.t.\ $f(x) = M > f(a) = f(b)$.
+        Since $f(x)$ is a local max, $f'(x) = 0$.
+  \item $m \neq f(a)$. Pick $x \in (a,b)$ s.t.\ $f(x) = m < f(a) = f(b)$.
+        Since $f(x)$ is a local min, $f'(x) = 0$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Generalized Mean Value Theorem]
+Suppose $f\colon [a,b] \to \R$, $g\colon [a,b] \to \R$ are functions continuous
+on $[a,b]$ and differentiable on $(a,b)$. Then $\exists\, x \in (a,b)$ s.t.
+\[
+  \bigl( f(b) - f(a) \bigr)\, g'(x) = \bigl( g(b) - g(a) \bigr)\, f'(x).
+\]
+If $g'(x) \neq 0$ and $g(b) - g(a) \neq 0$, then
+\[
+  \frac{f'(x)}{g'(x)} = \frac{f(b) - f(a)}{g(b) - g(a)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Define $h(x) := \bigl( f(b) - f(a) \bigr) g(x) - \bigl( g(b) - g(a) \bigr) f(x)$.
+Then
+\begin{align*}
+  h(b) &= \cancel{f(b)g(b)} - f(a)g(b) - \cancel{g(b)f(b)} + g(a)f(b)
+        = f(b)g(a) - f(a)g(b), \\
+  h(a) &= f(b)g(a) - \cancel{f(a)g(a)} - f(a)g(b) + \cancel{f(a)g(a)}
+        = f(b)g(a) - f(a)g(b)
+\end{align*}
+$\implies h(a) = h(b) = f(b)g(a) - f(a)g(b)$. Then, we have that
+\[
+  h'(x) = \bigl( f(b) - f(a) \bigr) g'(x) - \bigl( g(b) - g(a) \bigr) f'(x).
+\]
+By Rolle's Theorem there exists some $x_0 \in (a,b)$ s.t.\ $h'(x_0) = 0$,
+which gives us the desired equation above.
+\end{proof}
+
+\begin{theorem}[Mean Value Theorem]
+Suppose $f\colon [a,b] \to \R$ is continuous on $[a,b]$ and differentiable on
+$(a,b)$. Then $\exists\, x \in (a,b)$ s.t.
+\[
+  f'(x) = \frac{f(b) - f(a)}{b - a}.
+\]
+\end{theorem}
+
+\begin{proof}
+Take $g(x) = x$ and apply GMVT for any $f\colon [a,b] \to \R$ that is
+continuous and differentiable on $(a,b)$.
+\end{proof}
+
+\section{Continuity of derivatives}
+
+A function that has a derivative at every point on some interval does not mean
+that $f'$ is continuous. But a nice property of such functions is that
+intermediate values are assumed.
+
+\begin{theorem}[Intermediate Value Theorem]
+Let $f\colon [a,b] \to \R$ be a function that is differentiable on $[a,b]$, and
+suppose $f'(a) < \lambda < f'(b)$. Then $\exists\, x \in (a,b)$ s.t.\
+$f'(x) = \lambda$. (In particular, $f'$ has no \emph{simple discontinuities}.)
+\end{theorem}
+
+\begin{proof}
+Define $g(x) := f(x) - \lambda x$ s.t.\ $f'(a) < \lambda < f'(b)$. Observe now
+that $g'(x) = f'(x) - \lambda$. Then $g'(a) = f'(a) - \lambda \implies g'(a) < 0$,
+and $g'(b) = f'(b) - \lambda > 0$.
+
+Since $[a,b] \subseteq \R$ is compact and $f$ continuous, by EVT $g$ attains its
+min/max on $[a,b]$. Furthermore, since $g'(a) < 0$ and $g'(b) > 0$, the minimum
+is attained in $(a,b)$
+\[
+  \implies \exists\, x_0 \in (a,b) \text{ s.t. } g'(x_0) = 0
+  \implies 0 = f'(x_0) - \lambda
+  \implies f'(x_0) = \lambda. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Inverse Function Theorem]
+If $f\colon [a,b] \to \R$ is differentiable on $[a,b]$ and $f' \neq 0$ on
+$[a,b]$, then $f$ is bijective onto its image, $f^{-1}$ is differentiable, and
+\[
+  (f^{-1})'(y) = \frac{1}{f'(f^{-1}(y))}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $f' \neq 0$ on $[a,b]$, $f' < 0$ or $f' > 0$ by IVT. W.l.o.g., let
+$f' > 0$. By the MVT, $f$ is monotonically increasing on $[a,b]$. This implies
+that $f$ is a bijection onto its image $\implies f^{-1}$ exists, and $f^{-1}$
+is continuous, as $f$ is a \emph{homeomorphism}.
+
+We now show $f^{-1}$ is differentiable for arbitrary $y \in f([a,b])$. Let
+$\{y_n\}_{n \in \N}$ be a sequence s.t.\ $\forall n \in \N$, $y_n \neq y$ and
+$\lim_{n \to \infty} y_n = y$. Then, by continuity of $f^{-1}$, we have that
+\[
+  \lim_{n \to \infty} f^{-1}(y_n) = f^{-1}(y).
+\]
+Let $x_n = f^{-1}(y_n)$ and $x = f^{-1}(y)$. Then we have that $x_n \to x$, and
+$x_n \neq x$. Thus $y_n = f(x_n)$ and $y = f(x)$, and we have now:
+\[
+  \lim_{n \to \infty} \frac{f^{-1}(y_n) - f^{-1}(y)}{y_n - y}
+  = \lim_{n \to \infty} \left( \frac{f(x_n) - f(x)}{x_n - x} \right)^{-1}
+  = \frac{1}{f'(x)}
+  = \frac{1}{f'(f^{-1}(y))}. \qedhere
+\]
+\end{proof}
+
+\section{Higher-order derivatives}
+
+\begin{definition}[Higher Order Derivatives]
+A function $f$ is \emph{$n$-times differentiable at $x_0$} if $f$ is
+$(n-1)$-times differentiable on some interval around $x_0$, and
+\[
+  f^{(n)}(x_0) := \lim_{x \to x_0} \frac{f^{(n-1)}(x) - f^{(n-1)}(x_0)}{x - x_0}
+\]
+exists, where $f^{(0)} = f$.
+\end{definition}
+
+\begin{definition}
+The space of \emph{$n$-times continuously differentiable functions} on the
+interval $I$ is defined as:
+\[
+  \C^{(n)}(I) := \left\{ f\colon I \to \R \;\middle|\;
+    \begin{array}{l}
+      f \text{ $n$-times differentiable,} \\
+      f^{(n)} \text{ continuous on } I
+    \end{array}
+  \right\}.
+\]
+\end{definition}
+
+\begin{remark}
+$\C^0(I)$ is the set of continuous functions on $I$.
+$\C^1(I)$ is the set of functions on $I$ that are once differentiable with
+continuous derivative.
+$\C^1(I) \subset \C^0(I)$. More generally,
+\[
+  \C^n(I) \subset \C^{n-1}(I) \subset \cdots \subset \C^1(I) \subset \C(I).
+\]
+Also,
+
+\begin{multline*}
+  \text{zero function} \subset \text{constant fcts.}
+  \subset \text{polynomials in } x \\
+  \subset \underbrace{\bigcap_{k=0}^{\infty} \C^k(I) =: \C^\infty(I)}_{\text{(smooth fcts.)}}
+  \subset \cdots \subset \C^1(I) \subset \C(I).
+\end{multline*}
+\end{remark}
+
+\section{L'H\^opital's rule and Taylor's theorem}
+
+\begin{definition}
+If $f$ is $n$-times differentiable at $x_0$, then the
+\emph{degree-$n$ Taylor polynomial} at $x_0$ is:
+\begin{align*}
+  P_{n,x_0}(x)
+  &:= \sum_{k=0}^{n} \frac{1}{k!} f^{(k)}(x_0)(x - x_0)^k \\
+  &= f(x_0) + f'(x_0)(x - x_0) + \frac{f''(x_0)}{2}(x - x_0)^2
+     + \cdots + \frac{f^{(n)}(x_0)}{n!}(x - x_0)^n.
+\end{align*}
+\end{definition}
+
+\begin{theorem}[L'H\^opital's Rule, $\tfrac{0}{0}$ form]
+Let $f, g\colon [a,b] \to \R$ be functions differentiable on $(a,b)$, and
+$g'(x) \neq 0$ $\forall x \in (a,b)$, where $-\infty \le a < b \le \infty$.
+Suppose that
+\[
+  \frac{f'(x)}{g'(x)} \to A \quad \text{as } x \to a.
+\]
+If $f(x) \to 0$ and $g(x) \to 0$ as $x \to a$, then
+\[
+  \frac{f(x)}{g(x)} \to A \quad \text{as } x \to a.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $\varepsilon > 0$. Since $\displaystyle\lim_{x \to a} \frac{f'(x)}{g'(x)} = A$,
+$\exists\, \delta_\varepsilon > 0$ s.t.\
+$\forall \lambda \in (a, a + \delta_\varepsilon)$,
+\[
+  A - \frac{\varepsilon}{2} < \frac{f'(\lambda)}{g'(\lambda)} < A + \frac{\varepsilon}{2}.
+\]
+For any $a < x < y < a + \delta_\varepsilon$, we also have that
+\[
+  \frac{f(y) - f(x)}{g(y) - g(x)} = \frac{f'(\lambda_{xy})}{g'(\lambda_{xy})}
+  \quad \text{for some } \lambda_{xy} \in (x,y)
+\]
+by the \emph{Generalised MVT}. Hence, $\forall\, x < y$ s.t.\
+$x, y \in (a, a + \delta_\varepsilon)$, we have that
+\[
+  A - \frac{\varepsilon}{2} < \frac{f(y) - f(x)}{g(y) - g(x)} < A + \frac{\varepsilon}{2}.
+\]
+Let $h(x) = \dfrac{f(y) - f(x)}{g(y) - g(x)}$. Then
+\[
+  \lim_{x \to a} h(x)
+  = \lim_{x \to a} \frac{f(y) - \overbrace{f(x)}^{\to 0}}{g(y) - \underbrace{g(x)}_{\to 0}}
+  = \frac{f(y)}{g(y)}.
+\]
+Thus, $\forall y \in (a, a + \delta_\varepsilon)$, we have
+\[
+  A - \frac{\varepsilon}{2} \le \frac{f(y)}{g(y)} \le A + \frac{\varepsilon}{2}
+  \implies -\frac{\varepsilon}{2} \le \frac{f(y)}{g(y)} - A \le \frac{\varepsilon}{2}
+\]
+\[
+  \implies \left| \frac{f(y)}{g(y)} - A \right| \le \frac{\varepsilon}{2} < \varepsilon
+  \implies \lim_{x \to a} \frac{f(x)}{g(x)} = A. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Taylor's Theorem]
+Suppose $f\colon [a,b] \to \R$ is $n$-times differentiable on $[a,b]$. Then
+there exists $R_{n,x_0}\colon [a,b] \to \R$ s.t.
+\[
+  \lim_{x \to x_0} R_{n,x_0}(x) = 0, \quad \text{and} \quad
+  f(x) = P_{n,x_0}(x) + \underbrace{R_{n,x_0}(x)(x - x_0)^n}_{\text{(error term)}}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $P(x) = P_{n,x_0}(x)$ and $R(x) = R_{n,x_0}(x)$. Then, define
+\[
+  R(x) :=
+  \begin{cases}
+    \dfrac{f(x) - P(x)}{(x - x_0)^n}, & x \neq x_0, \\[1.5ex]
+    0, & x = x_0.
+  \end{cases}
+\]
+Observe that
+$\displaystyle\lim_{x \to x_0} R(x) = \lim_{x \to x_0} \frac{f(x) - P(x)}{(x - x_0)^n}$.
+Apply L'H\^opital's Rule $(n-1)$ times, s.t.
+\begin{align*}
+  \lim_{x \to x_0} R(x)
+  &= \frac{1}{n!} \lim_{x \to x_0} \frac{f^{(n-1)}(x) - P^{(n-1)}(x)}{x - x_0} \\
+  &= \frac{1}{n!} \bigl( f^{(n)}(x_0) - P^{(n)}(x_0) \bigr) = 0. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Cauchy's Remainder]
+Let $f\colon [a,b] \to \R$ be a continuous function, $(n+1)$-times
+differentiable on $(a,b)$, and let $x_0 \in (a,b)$. Then
+\[
+  \boxed{\; R_{n,x_0}(x) = \frac{f^{(n+1)}(\lambda_{x,x_0})}{n!}\,
+          (x - \lambda_{x,x_0})^n\,(x - x_0) \;}
+\]
+where $\lambda_{x,x_0} \in (x_0, x)$ or $\lambda_{x,x_0} \in (x, x_0)$
+(depending on $x_0 < x$ or $x < x_0$).
+\end{theorem}
+
+\begin{proof}
+Define $F\colon (a,b) \to \R$ s.t.\
+$\displaystyle F(t) := \sum_{k=0}^{n} \frac{f^{(k)}(t)}{k!}(x - t)^k$.
+Observe that
+\[
+  F(x_0) = P_{n,x_0}(x), \qquad F(x) = f(x), \qquad
+  F'(t) = \frac{f^{(n+1)}(t)}{n!}(x - t)^n.
+\]
+Then
+\begin{align*}
+  R_{n,x_0}(x) = f(x) - P_{n,x_0}(x)
+  &= \underbrace{F(x) - F(x_0) = F'(\lambda_{x,x_0})(x - x_0)}_{\text{by MVT}} \\
+  &= \underbrace{\frac{f^{(n+1)}(\lambda_{x,x_0})}{n!}(x - \lambda_{x,x_0})^n}_{F'(\lambda_{x,x_0})}
+     (x - x_0). \qedhere
+\end{align*}
+\end{proof}
+
