@@ -7,8 +7,12 @@
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{mathrsfs}
 \usepackage{enumitem}
+\usepackage{cancel}      % \cancel
+\usepackage{centernot}   % \centernot
+\usepackage{subcaption}  % subfigure environment
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
+\usetikzlibrary{calc}
 \usepackage[hidelinks]{hyperref} % keep last
 
 % ---------------------------------------------------------------
@@ -17,14 +21,18 @@
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[chapter]
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}{Example}[chapter]
+\newtheorem{nonexample}[example]{Non-example}
 \newtheorem*{motexample}{Motivating Example}
 
 \theoremstyle{remark}
 \newtheorem*{note}{Note}
+\newtheorem*{remark}{Remark}
 
 % ---------------------------------------------------------------
 % Notation
@@ -33,6 +41,9 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Cont}{\mathscr{C}}   % continuous functions
+\newcommand{\C}{\mathscr{C}}      % C^n(I) differentiability classes
+\newcommand{\upint}{\overline{\int}}   % upper Darboux integral
+\newcommand{\lowint}{\underline{\int}} % lower Darboux integral
 \newcommand{\Cb}{\mathscr{C}_b}   % bounded continuous functions
 \newcommand{\Part}{\mathcal{P}}   % partitions
 \newcommand{\eps}{\varepsilon}
@@ -43,6 +54,10 @@
     \fbox{\begin{minipage}{0.92\linewidth}\vspace{0.4em}#1\vspace{0.4em}\end{minipage}}
   \end{center}}
 
+\newcommand{\important}{\textbf{$\bigstar$ Important}\par}
+\newcommand{\importance}[1]{%
+  \textbf{Importance:}~\foreach \i in {1,...,#1}{$\bigstar$}\par}
+
 % ---------------------------------------------------------------
 % Figure colours
 % ---------------------------------------------------------------
@@ -52,6 +67,10 @@
 \definecolor{seqD}{HTML}{1B64BE}
 \definecolor{seqE}{HTML}{0E3D7E}
 \definecolor{limitcol}{HTML}{F47230}
+\colorlet{catblue}{seqC}
+\colorlet{catorange}{limitcol}
+\colorlet{upcol}{limitcol}   % upper Darboux sums
+\colorlet{lowcol}{seqC}      % lower Darboux sums
 
 \begin{document}
 \input{chapters/chapter_2}
