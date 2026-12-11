@@ -1,0 +1,512 @@
+% !TEX root = ../main.tex
+% Chapter 7: Sequences of Functions
+% Body only -- packages, theorem environments and macros live in main.tex.
+\chapter{Sequences of Functions}\label{ch:sequences-of-functions}
+
+% ===============================================================
+\section{Notions of convergence}
+% ===============================================================
+
+What does it mean for a function sequence $\{f_n\}_{n\in\N}$ to converge to $f$?
+There are several notions of convergence, as we shall see.
+
+\begin{definition}[Pointwise convergence]
+Let $(X,d_X)$, $(Y,d_Y)$ be metric spaces, $f_n\colon X\to Y$, $n\in\N$, a sequence
+of functions, and let $f\colon X\to Y$. We say that $f_n$ \emph{converges pointwise}
+to $f$ as $n\to\infty$ if
+\[
+  \boxed{\;\lim_{n\to\infty} f_n(x) = f(x) \quad \forall x\in X.\;}
+\]
+(Take $x\in X$. Evaluate $f_n(x)$, then take limits.)
+\end{definition}
+
+\begin{definition}[Uniform convergence]
+We say that $f_n$ converges to $f$ \emph{uniformly}, i.e., $f_n\to f$ uniformly,
+as $n\to\infty$, if:
+\[
+  \boxed{\;\forall\eps>0\ \ \exists N\in\N \text{ s.t. } \forall n\ge N,\ \forall x\in X,
+  \quad d_Y\big(f_n(x),f(x)\big)<\eps.\;}
+\]
+\end{definition}
+
+\begin{definition}[$L^p$ convergence]
+Let $X=[a,b]\subseteq\R$, $Y=\R$. We say \emph{$f_n\to f$ in $L^p$} if, for $n\to\infty$,
+\[
+  \lim_{n\to\infty}\int_a^b \lvert f_n(x)-f(x)\rvert^p\,dx = 0.
+\]
+\end{definition}
+
+\begin{motexample}
+Let $X=[0,1]$, and consider $f_n\colon[0,1]\to\R$ s.t.\ $f_n(x)=x^n$.
+\begin{itemize}[nosep]
+  \item Take $x=1$: $f_n(1)=1^n$, so $f_n(1)\to 1$.
+  \item For $0\le x<1$: $f_n(x)=x^n$, so $f_n(x)\to 0$.
+\end{itemize}
+Thus $f_n\to f$ pointwise to
+\[
+  f(x)=\begin{cases} 0 & 0\le x<1,\\ 1 & x=1.\end{cases}
+\]
+It also converges in $L^p$, but it is \emph{not} uniformly convergent.
+
+\medskip
+\noindent\textbf{Note:} the $f_n$ are all continuous, but $f$ is not.
+\end{motexample}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=7.5cm,
+    axis lines=left,
+    xmin=0, xmax=1.08, ymin=0, ymax=1.12,
+    xtick={0,1}, ytick={0,1},
+    xlabel={$x$}, ylabel={$y$},
+    domain=0:1, samples=200,
+    legend cell align=left,
+    legend style={at={(0.03,0.84)}, anchor=north west, draw=none,
+                  fill=white, fill opacity=0.85, text opacity=1, font=\small},
+    clip=false,
+  ]
+  \addplot[densely dashed, gray, forget plot] coordinates {(0,1) (1,1)};
+  \addplot[seqA, line width=1.1pt] {x};
+  \addplot[seqB, line width=1.1pt] {x^2};
+  \addplot[seqC, line width=1.1pt] {x^3};
+  \addplot[seqD, line width=1.1pt] {x^5};
+  \addplot[seqE, line width=1.1pt] {x^15};
+  % pointwise limit f
+  \addplot[limitcol, line width=2pt, domain=0:0.985, samples=2] {0};
+  \addplot[only marks, mark=*, mark size=2.4pt, limitcol, forget plot] coordinates {(1,1)};
+  \addplot[only marks, mark=*, mark size=2.4pt, draw=limitcol, fill=white,
+           line width=1pt, forget plot] coordinates {(1,0)};
+  \legend{$f_1=x$, $f_2=x^2$, $f_3=x^3$, $f_5=x^5$, $f_{15}=x^{15}$, limit $f$}
+\end{axis}
+\end{tikzpicture}
+\caption{$f_n(x)=x^n$ on $[0,1]$. Each $f_n$ is continuous, but the pointwise limit
+$f$ is $0$ on $[0,1)$ and jumps to $1$ at $x=1$.}
+\label{fig:xn}
+\end{figure}
+
+This leads us to our first theorem: if $f_n$ is a sequence of \emph{continuous
+functions} that converges uniformly ($f_n\to f$ uniformly), then the limiting function
+$f$ is continuous (Theorem~\ref{thm:unif-limit-cts}).
+
+\keybox{%
+\centering
+$f_n\colon X\to Y$ all continuous $+$ $f_n\to f$ uniformly $\implies$ $f$ continuous.
+
+\medskip
+$f$ not continuous $\implies$ some $f_n$ not continuous \textbf{or} $f_n\to f$ not uniform.
+}
+
+% ===============================================================
+\section{Uniform convergence and continuity}
+% ===============================================================
+
+\begin{theorem}\label{thm:unif-limit-cts}
+Let $f_n\colon X\to Y$ be a sequence of continuous functions ($f_n$ continuous on $X$
+$\forall n\in\N$) s.t.\ $f_n\to f$ uniformly. Then, the limiting function $f$ is also
+continuous on $X$.
+\end{theorem}
+
+\begin{proof}
+Fix $\eps>0$, and let $x_0\in X$ be arbitrary. Since $f_n\to f$ uniformly,
+$\exists N\in\N$ s.t.\ $\forall n\ge N$, $d_Y(f_n(x),f(x))<\eps$ $\forall x\in X$.
+Furthermore, since we have a sequence of functions continuous on $X$, $\exists\delta>0$
+s.t.\ $\forall x\in X$ where $d_X(x,x_0)<\delta$, we have
+$d_Y(f_N(x_0),f_N(x))<\eps$. For such $x\in X$ with this property, we obtain via the
+triangle inequality:
+\[
+  d_Y\big(f(x),f(x_0)\big)
+  \le \underbrace{d_Y\big(f(x),f_N(x)\big)}_{\text{unif.\ conv.}}
+    + \underbrace{d_Y\big(f_N(x),f_N(x_0)\big)}_{\text{continuity of } f_N}
+    + \underbrace{d_Y\big(f_N(x_0),f(x_0)\big)}_{\text{unif.\ conv.}}
+  < \eps+\eps+\eps
+\]
+$\implies d_Y(f(x),f(x_0))<3\eps$. Since $\eps>0$ is arbitrary, this holds for any
+$\eps>0$ $\implies$ $f$ is continuous at $x_0$. Since $x_0\in X$ is arbitrary
+$\implies$ $f$ is continuous on $X$.
+\end{proof}
+
+\begin{corollary}
+Given $f_n\to f$ uniformly, $f_n$ continuous, one further has that
+\[
+  \lim_{n\to\infty}\lim_{x\to x_0} f_n(x)
+  = \lim_{x\to x_0}\lim_{n\to\infty} f_n(x) = f(x_0).
+\]
+\end{corollary}
+
+\bigskip
+\hrule
+\bigskip
+
+Another powerful theorem allows us to characterize uniform convergence when $Y$ is
+\emph{complete} (Cauchy sequences converge).
+
+\begin{theorem}\label{thm:unif-cauchy}
+Let $(Y,d_Y)$ be a complete metric space and $f_n\colon X\to Y$ be a sequence of
+continuous functions. Then,
+\[
+  f_n\to f \text{ uniformly} \iff
+  \forall\eps>0\ \exists N\in\N \text{ s.t. } d_Y\big(f_n(x),f_m(x)\big)<\eps
+  \quad \forall n,m\ge N,\ \forall x\in X.
+\]
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Fix $\eps>0$. By assumption, $\exists N\in\N$ s.t.\
+$d_Y(f_n(x),f(x))<\eps$ $\forall n\ge N$, $\forall x\in X$. Hence for any $n,m\ge N$,
+we obtain
+\[
+  d_Y\big(f_n(x),f_m(x)\big) \le d_Y\big(f_n(x),f(x)\big) + d_Y\big(f(x),f_m(x)\big) < 2\eps
+\]
+$\implies d_Y(f_n(x),f_m(x))<2\eps$, $\forall x\in X$.
+
+\medskip
+($\Leftarrow$) By assumption, for each $x\in X$, $\{f_n(x)\}_{n\in\N}$ is a Cauchy
+sequence in $Y$. By completeness of $Y$, there exists some point $f(x)\in Y$ s.t.\
+$f_n(x)\to f(x)$ as $n\to\infty$ ($f_n$ converges to $f$). Since this holds for all
+$x\in X$, this yields a function $f\colon X\to Y$.
+
+Let $\eps>0$. Then, $\exists N\in\N$ s.t.\ $\forall n,m\ge N$,
+$d_Y(f_n(x),f_m(x))<\eps$ $\forall x\in X$. Fix any $x\in X$ and $n\ge N$. Since
+$f_m(x)\to f(x)$ pointwise, we can choose $m\ge N$ (depending on $x$) with
+$d_Y(f_m(x),f(x))<\eps$. Then
+\[
+  d_Y\big(f_n(x),f(x)\big)
+  \le \underbrace{d_Y\big(f_n(x),f_m(x)\big)}_{\text{Cauchy, assump.}}
+    + \underbrace{d_Y\big(f_m(x),f(x)\big)}_{\text{completeness}}
+  < 2\eps.
+\]
+Since $x\in X$ and $n\ge N$ were arbitrary, $d_Y(f_n(x),f(x))<2\eps$
+$\forall n\ge N$, $\forall x\in X$. As $\eps>0$ was arbitrary $\implies$ $f_n\to f$
+uniformly.
+\end{proof}
+
+% ===============================================================
+\section{Dini's theorem}
+% ===============================================================
+
+We have seen that, in general, pointwise convergence is a much weaker notion of
+convergence than uniform convergence, as it often fails to preserve continuity,
+swapping limits, integrals, etc. When does pointwise convergence guarantee uniform
+convergence? We shall see this with Dini's theorem.
+
+\begin{theorem}[Dini]\label{thm:dini}
+Let $X$ be compact and let $f_n\colon X\to Y=\R$ be a sequence of decreasing continuous
+functions, i.e., $f_{n+1}(x)\le f_n(x)$ $\forall n\in\N$, $\forall x\in X$. If
+$f_n\to f$ pointwise for some continuous $f\colon X\to Y$, then $f_n\to f$ uniformly.
+\end{theorem}
+
+\begin{proof}
+Define $g_n=f_n-f$. Then, the $g_n$ are continuous (since $f_n$, $f$ continuous),
+decreasing (since $f_n$ decreasing), \emph{nonnegative}, and $g_n\to 0$ pointwise.
+Let
+\[
+  K_n=\{x\in X \mid g_n(x)\ge\eps\}, \quad\text{where } \eps>0.
+\]
+Then, $K_n=g_n^{-1}([\eps,\infty))$. Since $[\eps,\infty)$ is closed in $\R$ and $g_n$
+is continuous, and the pre-image of a closed set under a continuous function is closed
+$\implies$ $K_n=g_n^{-1}([\eps,\infty))$ is closed. Moreover, $X$ is compact and $K_n$
+is a closed subset of $X$ $\implies$ $K_n$ compact. Moreover, we have
+$K_{n+1}\subseteq K_n$ $\forall n\in\N$, as $g_n$ is decreasing in $n$.
+
+By Cantor's intersection theorem, either $K_N=\varnothing$ for some $N\in\N$ or
+$K=\bigcap_{n\in\N}K_n\ne\varnothing$. In the latter case, pick some $x\in K$. Then,
+$g_n(x)\ge\eps$ $\forall n\in\N$, contradicting that $f_n\to f$ pointwise. Thus,
+$K_N=\varnothing$ for some $N\in\N$. In particular, $K_n=\varnothing$ for $n\ge N$.
+Thus,
+\[
+  \lvert g_n(x)\rvert<\eps \quad \forall n\ge N,\ \forall x\in X
+  \implies \lvert f_n(x)-f(x)\rvert<\eps \quad \forall n\ge N,\ \forall x\in X
+\]
+$\implies f_n\to f$ uniformly.
+\end{proof}
+
+% ===============================================================
+\section{\texorpdfstring{The space $\Cb(X)$ and the uniform metric}{The space C\_b(X) and the uniform metric}}
+% ===============================================================
+
+If $f_n$ is a sequence of continuous functions that converges uniformly to some $f$,
+we know that uniform convergence preserves continuity, so $f$ is also continuous.
+We also know that if $f_n\to f$ and $f$ is not continuous, then $f_n\to f$ is not
+uniform. So far, Dini's theorem told us when pointwise convergence achieves uniform
+convergence. We will now study uniform convergence and such in a more
+\emph{general metric space}.
+
+\begin{definition}[$\Cont(X)$ and $\Cb(X)$]
+We define the space of functions continuous on $X$ and the space of bounded continuous
+functions on $X$ as the following, respectively:
+\begin{align*}
+  \Cont(X) &:= \{f\colon X\to\R \mid f \text{ continuous on } X\},\\
+  \Cb(X)   &:= \{f\colon X\to\R \mid f \text{ continuous on } X,\ f \text{ bounded}\}.
+\end{align*}
+\end{definition}
+
+\begin{definition}[Uniform metric]
+Let $f,g\in\Cb(X)$. Define the \emph{uniform} (or \emph{sup}) \emph{metric}:
+\[
+  d_\infty(f,g)=\sup_{x\in X}\lvert f(x)-g(x)\rvert,
+\]
+i.e., the largest possible gap between $f$ and $g$ on $X$.
+\end{definition}
+
+\begin{note}
+In case $X=[a,b]$,
+$d_p(f,g)=\left(\int_a^b \lvert f(x)-g(x)\rvert^p\,dx\right)^{1/p}$.
+Taking $p\to\infty$ recovers the above metric.
+\end{note}
+
+\begin{theorem}
+$(\Cb(X),d_\infty)$ is indeed a metric space.
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Positive-definiteness:}
+  $d_\infty(f,g)=\sup_{x\in X}\lvert f(x)-g(x)\rvert\ge 0$ always.
+  $d_\infty(f,g)=0$ iff $f(x)-g(x)=0$ ($\forall x\in X$) $\implies f=g$.
+
+  \item \emph{Symmetry:}
+  $d_\infty(f,g)=\sup_{x\in X}\lvert f(x)-g(x)\rvert
+  =\sup_{x\in X}\lvert g(x)-f(x)\rvert=d_\infty(g,f)$.
+
+  \item \emph{Triangle inequality:} Let $f,g,h\in\Cb(X)$. One has that:
+  \begin{align*}
+    d_\infty(f,h) &= \sup_{x\in X}\lvert f(x)-h(x)\rvert
+      \le \sup_{x\in X}\big(\lvert f(x)-g(x)\rvert+\lvert g(x)-h(x)\rvert\big)\\
+    &\le \sup_{x\in X}\lvert f(x)-g(x)\rvert+\sup_{x\in X}\lvert g(x)-h(x)\rvert
+      = d_\infty(f,g)+d_\infty(g,h)
+  \end{align*}
+  $\implies d_\infty(f,h)\le d_\infty(f,g)+d_\infty(g,h)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\noindent\textbf{A few things worth noting:}
+\begin{enumerate}
+  \item $(\Cb(X),d_\infty)$ relates to uniform convergence. Convergence of a sequence
+  in this metric space is \emph{equivalent} to uniform convergence.
+  \item $(\Cb(X),d_\infty)$ is a \emph{complete} metric space, i.e., every Cauchy
+  sequence is convergent.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{For (1)}, suppose that as $n\to\infty$, $d_\infty(f_n,f)\to 0$. Then
+for any $\eps>0$ $\exists N\in\N$ s.t.\ $\forall n\ge N$,
+\[
+  \sup_{x\in X}\lvert f_n(x)-f(x)\rvert<\eps
+  \implies \lvert f_n(x)-f(x)\rvert<\eps \quad \forall x\in X.
+\]
+This is simply uniform convergence. Likewise, if $f_n\to f$ uniformly, for any
+$\eps>0$ $\exists N\in\N$ s.t.\ $\lvert f_n(x)-f(x)\rvert<\frac{\eps}{2}$
+$\forall x\in X$, $\forall n\ge N$. Taking the sup, one has that
+\[
+  \sup_{x\in X}\lvert f_n(x)-f(x)\rvert\le\frac{\eps}{2}<\eps
+  \implies d_\infty(f_n,f)<\eps
+\]
+$\implies$ the sequence $f_n$ converges to $f$ in $(\Cb(X),d_\infty)$.
+
+\medskip
+\noindent\textbf{For (2)}, this is an important theorem:
+
+\begin{theorem}\label{thm:Cb-complete}
+$(\Cb(X),d_\infty)$ is a complete metric space.
+\end{theorem}
+
+\begin{proof}
+Let $\{f_n\}_{n\in\N}$ be a sequence of functions in $\Cb(X)$ that is Cauchy. Fix
+$\eps>0$. Then $\exists N\in\N$ s.t.\ $\forall n,m\ge N$, $d_\infty(f_n,f_m)<\eps$.
+Thus, for any $x\in X$, one has
+\[
+  \lvert f_n(x)-f_m(x)\rvert\le\sup_{x\in X}\lvert f_n(x)-f_m(x)\rvert
+  =d_\infty(f_n,f_m)<\eps
+\]
+$\implies \lvert f_n(x)-f_m(x)\rvert<\eps$ for all $n,m\ge N$, $x\in X$.
+Since $\R$ is complete and $f_n$ is (uniformly) Cauchy $\implies$ $f_n\to f$ uniformly
+(Theorem~\ref{thm:unif-cauchy}). Moreover, since each $f_n$ is continuous and
+$f_n\to f$ uniformly, this implies that $f\colon X\to\R$ is continuous
+(Theorem~\ref{thm:unif-limit-cts}).
+
+$f$ is also bounded. Take $\eps=1$. Since $f_n\to f$ uniformly, there is some $N\in\N$
+s.t.\ $\lvert f_N(x)-f(x)\rvert<\eps=1$ $\forall x\in X$. Then, by the triangle
+inequality, one has that
+\[
+  \lvert f(x)\rvert\le\lvert f(x)-f_N(x)\rvert+\lvert f_N(x)\rvert<1+\lvert f_N(x)\rvert
+  \quad\forall x\in X.
+\]
+Since $f_N\in\Cb(X)$, there is $M\ge 0$ with $\lvert f_N(x)\rvert\le M$
+$\forall x\in X$, so $\lvert f(x)\rvert<1+M$ $\forall x\in X$ $\implies$ $f$ is
+bounded. Hence $f\in\Cb(X)$.
+
+Since $f_n\to f$ uniformly, $\exists N\in\N$ s.t.\
+$\lvert f_n(x)-f(x)\rvert<\frac{\eps}{2}$ $\forall n\ge N$, $\forall x\in X$. Taking
+the sup over $x\in X$,
+\[
+  \sup_{x\in X}\lvert f_n(x)-f(x)\rvert\le\frac{\eps}{2}<\eps
+  \implies d_\infty(f_n,f)<\eps \implies d_\infty(f_n,f)\to 0.
+\]
+Hence the Cauchy sequence converges to a function in $\Cb(X)$. Since
+$\{f_n\}_{n\in\N}$ was an arbitrary Cauchy sequence, every Cauchy sequence converges
+in $\Cb(X)$ $\implies$ $(\Cb(X),d_\infty)$ is complete.
+\end{proof}
+
+% ===============================================================
+\section{Limits of integrals and derivatives}
+% ===============================================================
+
+So far, we have shown nice properties of sequences of functions $\{f_n\}_{n\in\N}$.
+A takeaway is that functions can be expressed as the limiting function of some
+simpler $f_n$. Can we construct the integral/derivative of $f$ from $f_n$? Can we swap
+the limit with the integral/derivative? In general, \emph{no}.
+
+The following examples show these fail with $f_n\to f$ pointwise:
+
+\begin{example}\label{ex:dirichlet}
+Let $\{q_n\}_{n\in\N}$ be an enumeration of $\Q\cap[0,1]$. Define
+$\varphi_i\colon[0,1]\to\R$ as
+\[
+  \varphi_i(x)=\begin{cases}1 & x=q_i,\\ 0 & \text{otherwise,}\end{cases}
+  \qquad\text{and let}\qquad f_n=\sum_{i=0}^{n}\varphi_i.
+\]
+Then, $f_n$ converges pointwise to the Dirichlet function $\chi$ as $n\to\infty$, where
+\[
+  \chi(x)=\begin{cases}1 & x\in\Q,\\ 0 & x\in\R\setminus\Q.\end{cases}
+\]
+Observe that $\varphi_i$ and $f_n$ are integrable. But $\chi$ is \emph{not}
+integrable!
+\end{example}
+
+\begin{example}\label{ex:bump}
+Let $g_n\colon[0,1]\to\R$ be given by $g_n(x)=nx(1-x^2)^n$. Then $g_n\to 0$ pointwise.
+
+\emph{Why?} $g_n(0)=0$ $\forall n\in\N$. Moreover, for $0\le\alpha<1$,
+$n\alpha^n\to 0$ as $n\to\infty$, so $g_n(x)\to 0$ for $0<x<1$ (take
+$\alpha=1-x^2$). Finally, $g_n(1)=0$ $\forall n\in\N$. Thus $g_n\to 0$ pointwise.
+
+Let's compute $\int_0^1 nx(1-x^2)^n\,dx$. This becomes:
+\[
+  n\int_0^1 x(1-x^2)^n\,dx
+  = \frac{-n}{2(n+1)}\Big[(1-x^2)^{n+1}\Big]_0^1
+  = \frac{n}{2(n+1)}.
+\]
+Thus,
+\[
+  \lim_{n\to\infty}\int_0^1 nx(1-x^2)^n\,dx=\lim_{n\to\infty}\frac{n}{2(n+1)}=\frac12.
+\]
+However, if we do
+\[
+  \int_0^1\lim_{n\to\infty}g_n(x)\,dx = \int_0^1 g(x)\,dx = \int_0^1 0\,dx = 0.
+\]
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm, height=7cm,
+    axis lines=left,
+    xmin=0, xmax=1.05, ymin=0, ymax=3.3,
+    xtick={0,0.25,0.5,0.75,1}, ytick={0,1,2,3},
+    xlabel={$x$}, ylabel={$g_n(x)$},
+    domain=0:1, samples=400,
+    legend pos=north east, legend cell align=left,
+    legend style={draw=none, font=\small},
+  ]
+  \addplot[seqA, line width=1.1pt] {1*x*(1-x^2)^1};
+  \addplot[seqB, line width=1.1pt] {3*x*(1-x^2)^3};
+  \addplot[seqC, line width=1.1pt] {10*x*(1-x^2)^10};
+  \addplot[seqD, line width=1.1pt] {25*x*(1-x^2)^25};
+  \addplot[seqE, line width=1.1pt] {50*x*(1-x^2)^50};
+  \legend{$n=1$, $n=3$, $n=10$, $n=25$, $n=50$}
+\end{axis}
+\end{tikzpicture}
+\caption{$g_n(x)=nx(1-x^2)^n$ from Example~\ref{ex:bump}. Every point is eventually
+crushed to $0$, yet the bump grows taller and slides towards $x=0$, so the area under
+each graph tends to $\tfrac12$, not $0$.}
+\label{fig:bump}
+\end{figure}
+
+\begin{example}\label{ex:bump-n2}
+Similarly, if we define $h_n(x)=n^2x(1-x^2)^n := n\,g_n(x)$, then $h_n\to 0$
+pointwise. But then,
+\[
+  \lim_{n\to\infty}\int_0^1 h_n(x)\,dx=\lim_{n\to\infty}\frac{n^2}{2(n+1)}=\infty
+  \ne 0=\int_0^1\lim_{n\to\infty}h_n(x)\,dx.
+\]
+\end{example}
+
+\bigskip
+\hrule
+\bigskip
+
+How can we reconcile this? When can we swap the limits? Short answer:
+
+\keybox{%
+\textbf{For integrals:} uniform convergence.
+
+\medskip
+\textbf{For derivatives:} uniform convergence $+$ uniform convergence of the $f_n'$.
+}
+
+We shall dive deeper into this.
+
+\begin{theorem}\label{thm:unif-integral}
+Let $f_n\colon[a,b]\to\R$ be a sequence of integrable functions, and suppose
+$f_n\to f$ uniformly. Then, the limiting function $f$ is integrable, with
+\[
+  \lim_{n\to\infty}\int_a^b f_n(x)\,dx = \int_a^b\lim_{n\to\infty}f_n(x)\,dx.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $\eps>0$. By \emph{uniform convergence} of $f_n\to f$, $\exists N\in\N$ s.t.\
+$\forall n\ge N$, $\lvert f_n(x)-f(x)\rvert<\eps$, $\forall x\in[a,b]$. Pick $f_N$.
+Since $f_N$ is \emph{integrable}, $\exists P\in\Part$ s.t.\
+$U(f_N,P)-L(f_N,P)<\eps$. Then,
+\[
+  U(f,P)\le U(f_N,P)+\eps(b-a). \qquad\text{Moreover,}\qquad
+  L(f_N,P)\le L(f,P)+\eps(b-a).
+\]
+Then, using $U(f_N,P)-L(f_N,P)<\eps$,
+\[
+  U(f,P)\le U(f_N,P)+\eps(b-a) < L(f_N,P)+\eps+\eps(b-a) \le L(f,P)+\eps(1+2b-2a)
+\]
+\[
+  \implies U(f,P)<L(f,P)+\eps(1+2b-2a)
+  \implies U(f,P)-L(f,P)<\eps(1+2b-2a) \quad\forall\eps>0
+\]
+$\implies f$ integrable. Moreover, for all $n\ge N$,
+\[
+  \left\lvert\int_a^b f(x)\,dx-\int_a^b f_n(x)\,dx\right\rvert
+  \le\int_a^b\lvert f(x)-f_n(x)\rvert\,dx<\eps(b-a)
+\]
+\[
+  \implies \left\lvert\int_a^b f(x)\,dx-\int_a^b f_n(x)\,dx\right\rvert<\eps(b-a)
+  \implies \lim_{n\to\infty}\int_a^b f_n(x)\,dx=\int_a^b\lim_{n\to\infty}f_n(x)\,dx.
+  \qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:unif-derivative}
+Let $f_n\colon[a,b]\to\R$ be \emph{continuously differentiable}. Suppose that
+$f_n\to f$ uniformly, and $f_n'\to g$ uniformly for some functions
+$f,g\colon[a,b]\to\R$. Then, $f$ is differentiable and $f'=g$.
+\end{theorem}
+
+\begin{proof}
+Since each $f_n'$ is continuous and $f_n'\to g$ uniformly $\implies$ $g$ continuous
+$\implies$ $g$ integrable. Let $x\in[a,b]$. $f_n'$ is continuous, so by the FTC,
+\[
+  f_n(x)-f_n(a)=\int_a^x f_n'(t)\,dt.
+\]
+Taking $n\to\infty$,
+\[
+  f(x)-f(a)=\lim_{n\to\infty}\int_a^x f_n'(t)\,dt.
+\]
+Since $f_n'\to g$ uniformly,
+$\lim_{n\to\infty}\int_a^x f_n'(t)\,dt=\int_a^x\lim_{n\to\infty}f_n'(t)\,dt$
+(Theorem~\ref{thm:unif-integral})
+\[
+  \implies f(x)-f(a)=\int_a^x g(t)\,dt.
+\]
+Since $g$ is continuous, the FTC tells us that $f$ is differentiable with $f'=g$.
+\end{proof}
