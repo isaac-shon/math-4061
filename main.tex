@@ -1,12 +1,15 @@
 \documentclass[11pt]{report}
 
+% ---------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{mathrsfs}
 \usepackage{enumitem}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks]{hyperref} % keep last
 
 % ---------------------------------------------------------------
 % Theorem environments
@@ -29,16 +32,20 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Q}{\mathbb{Q}}
-\newcommand{\Cont}{\mathscr{C}}
-\newcommand{\Cb}{\mathscr{C}_b}
-\newcommand{\Part}{\mathcal{P}}
+\newcommand{\Cont}{\mathscr{C}}   % continuous functions
+\newcommand{\Cb}{\mathscr{C}_b}   % bounded continuous functions
+\newcommand{\Part}{\mathcal{P}}   % partitions
 \newcommand{\eps}{\varepsilon}
 
+% Boxed summary statements
 \newcommand{\keybox}[1]{%
   \begin{center}
     \fbox{\begin{minipage}{0.92\linewidth}\vspace{0.4em}#1\vspace{0.4em}\end{minipage}}
   \end{center}}
 
+% ---------------------------------------------------------------
+% Figure colours
+% ---------------------------------------------------------------
 \definecolor{seqA}{HTML}{84B9F3}
 \definecolor{seqB}{HTML}{519CED}
 \definecolor{seqC}{HTML}{257DE0}
@@ -48,6 +55,6 @@
 
 \begin{document}
 
-% INSERT CHAPTER TEX FILES HERE
+\input{chapters/chapter_7}
 
 \end{document}
