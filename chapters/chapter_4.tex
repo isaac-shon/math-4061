@@ -165,19 +165,19 @@ s.t.\ $f(x_i)=y_i$, $1\le i\le 2$.
 We should first distinguish between \emph{continuity} vs \emph{uniform continuity}.
 
 \medskip
-\noindent\textbf{Continuity:} $\forall\eps>0$, $\exists\delta>0$ s.t.\ $\forall x\in X$,
-if $d_X(x,x_0)<\delta \implies d_Y\big(f(x),f(x_0)\big)<\eps$, $\forall x_0\in X$.
+\noindent\textbf{Continuity:} $\forall x_0\in X$, $\forall\eps>0$, $\exists\delta>0$ s.t.\
+$\forall x\in X$, $d_X(x,x_0)<\delta \implies d_Y\big(f(x),f(x_0)\big)<\eps$.
 \begin{itemize}
-  \item The ``$\forall x_0\in X$'' \emph{comes last}.
-  \item Also, $\delta$ may depend on $\eps$ \emph{and} $x_0$.
+  \item The ``$\forall x_0\in X$'' \emph{comes first}, before $\exists\delta$.
+  \item Hence $\delta$ may depend on $\eps$ \emph{and} $x_0$.
 \end{itemize}
 
 \noindent\textbf{Uniformly continuous:}
 
 \begin{definition}[Uniform continuity]
 Let $(X,d_X)$, $(Y,d_Y)$ be metric spaces. $f\colon X\to Y$ is \emph{uniformly
-continuous} if $\forall\eps>0$, $\exists\delta>0$ s.t.\ $d_X(x,\tilde{x})<\delta$
-implies $d_Y\big(f(x),f(\tilde{x})\big)<\eps$, $\forall x,\tilde{x}\in X$.
+continuous} if $\forall\eps>0$, $\exists\delta>0$ s.t.\ $\forall x,\tilde{x}\in X$,
+$d_X(x,\tilde{x})<\delta \implies d_Y\big(f(x),f(\tilde{x})\big)<\eps$.
 \end{definition}
 
 \noindent\importance{3}
