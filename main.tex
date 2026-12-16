@@ -1,0 +1,85 @@
+\documentclass[11pt]{report}
+
+% ---------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{cancel}      % \cancel (ch. 5)
+\usepackage{centernot}   % \centernot (ch. 5)
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc, decorations.pathreplacing}
+\usepackage{subcaption}
+\usepackage[hidelinks]{hyperref} % keep last
+
+% ---------------------------------------------------------------
+% Theorem environments
+% ---------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}{Example}[chapter]
+\newtheorem*{motexample}{Motivating Example}
+\newtheorem*{nonexample}{Non-example}
+
+\theoremstyle{remark}
+\newtheorem*{note}{Note}
+\newtheorem*{remark}{Remark}
+
+% ---------------------------------------------------------------
+% Notation
+% ---------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Cont}{\mathscr{C}}   % continuous functions
+\newcommand{\C}{\mathscr{C}}      % C^n(I) differentiability classes
+\newcommand{\Cb}{\mathscr{C}_b}   % bounded continuous functions
+\newcommand{\Part}{\mathcal{P}}   % partitions
+\newcommand{\eps}{\varepsilon}
+\newcommand{\upint}{\mathop{\overline{\int}}\nolimits}    % upper integral
+\newcommand{\lowint}{\mathop{\underline{\int}}\nolimits}  % lower integral
+\newcommand{\importance}[1]{\par\medskip\noindent\fbox{\foreach \i in {1,...,#1}{$\bigstar$}}\par}
+\newcommand{\important}{\importance{5}}
+
+% Boxed summary statements
+\newcommand{\keybox}[1]{%
+  \begin{center}
+    \fbox{\begin{minipage}{0.92\linewidth}\vspace{0.4em}#1\vspace{0.4em}\end{minipage}}
+  \end{center}}
+
+% ---------------------------------------------------------------
+% Figure colours
+% ---------------------------------------------------------------
+\definecolor{seqA}{HTML}{84B9F3}
+\definecolor{seqB}{HTML}{519CED}
+\definecolor{seqC}{HTML}{257DE0}
+\definecolor{seqD}{HTML}{1B64BE}
+\definecolor{seqE}{HTML}{0E3D7E}
+\definecolor{limitcol}{HTML}{F47230}
+\definecolor{catblue}{HTML}{257DE0}
+\definecolor{catorange}{HTML}{F47230}
+\colorlet{upcol}{catorange}
+\colorlet{lowcol}{catblue}
+
+\newcommand{\inputchapter}[1]{%
+  \setcounter{chapter}{\numexpr#1-1\relax}%
+  \input{chapters/chapter_#1}}
+
+\begin{document}
+\inputchapter{2}
+\inputchapter{3}
+\inputchapter{4}
+\inputchapter{5}
+\inputchapter{6}
+\inputchapter{7}
+
+\end{document}
