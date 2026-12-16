@@ -1,12 +1,5 @@
-% !TEX root = ../main.tex
-% Chapter 7: Sequences of Functions
-% Body only -- packages, theorem environments and macros live in main.tex.
 \chapter{Sequences of Functions}\label{ch:sequences-of-functions}
-
-% ===============================================================
 \section{Notions of convergence}
-% ===============================================================
-
 What does it mean for a function sequence $\{f_n\}_{n\in\N}$ to converge to $f$?
 There are several notions of convergence, as we shall see.
 
@@ -97,11 +90,7 @@ $f_n\colon X\to Y$ all continuous $+$ $f_n\to f$ uniformly $\implies$ $f$ contin
 \medskip
 $f$ not continuous $\implies$ some $f_n$ not continuous \textbf{or} $f_n\to f$ not uniform.
 }
-
-% ===============================================================
 \section{Uniform convergence and continuity}
-% ===============================================================
-
 \begin{theorem}\label{thm:unif-limit-cts}
 Let $f_n\colon X\to Y$ be a sequence of continuous functions ($f_n$ continuous on $X$
 $\forall n\in\N$) s.t.\ $f_n\to f$ uniformly. Then, the limiting function $f$ is also
@@ -181,11 +170,7 @@ Since $x\in X$ and $n\ge N$ were arbitrary, $d_Y(f_n(x),f(x))<2\eps$
 $\forall n\ge N$, $\forall x\in X$. As $\eps>0$ was arbitrary $\implies$ $f_n\to f$
 uniformly.
 \end{proof}
-
-% ===============================================================
 \section{Dini's theorem}
-% ===============================================================
-
 We have seen that, in general, pointwise convergence is a much weaker notion of
 convergence than uniform convergence, as it often fails to preserve continuity,
 swapping limits, integrals, etc. When does pointwise convergence guarantee uniform
@@ -221,11 +206,7 @@ Thus,
 \]
 $\implies f_n\to f$ uniformly.
 \end{proof}
-
-% ===============================================================
 \section{\texorpdfstring{The space $\Cb(X)$ and the uniform metric}{The space C\_b(X) and the uniform metric}}
-% ===============================================================
-
 If $f_n$ is a sequence of continuous functions that converges uniformly to some $f$,
 we know that uniform convergence preserves continuity, so $f$ is also continuous.
 We also know that if $f_n\to f$ and $f$ is not continuous, then $f_n\to f$ is not
@@ -348,11 +329,7 @@ Hence the Cauchy sequence converges to a function in $\Cb(X)$. Since
 $\{f_n\}_{n\in\N}$ was an arbitrary Cauchy sequence, every Cauchy sequence converges
 in $\Cb(X)$ $\implies$ $(\Cb(X),d_\infty)$ is complete.
 \end{proof}
-
-% ===============================================================
 \section{Limits of integrals and derivatives}
-% ===============================================================
-
 So far, we have shown nice properties of sequences of functions $\{f_n\}_{n\in\N}$.
 A takeaway is that functions can be expressed as the limiting function of some
 simpler $f_n$. Can we construct the integral/derivative of $f$ from $f_n$? Can we swap
