@@ -5,10 +5,7 @@ The most important takeaway from this chapter is: what makes a function
 rigorous definition of continuity, and how can we use it to make statements about
 weird functions?
 
-% ===============================================================
 \section{Limits of functions}
-% ===============================================================
-
 \begin{definition}[Limit of a function]
 Let $f\colon\R\to\R$, and let $x_0\in\R$. We say that
 $\boxed{\lim_{x\to x_0}f(x)=y_0}$ if the following holds: $\forall\eps>0$,
@@ -61,10 +58,7 @@ Hence (ii) $\Rightarrow$ (i).
 \end{itemize}
 \end{corollary}
 
-% ===============================================================
 \section{Continuity}
-% ===============================================================
-
 \noindent\importance{3}
 
 \begin{definition}[Continuity at $x=x_0$]
@@ -131,10 +125,7 @@ By ($\Leftarrow$) of Theorem~\ref{thm:preimage-open}, $(g\circ f)^{-1}(A)$ open 
 for every open $A$ $\implies$ $g\circ f$ continuous.
 \end{proof}
 
-% ===============================================================
 \section{Continuity and compactness}
-% ===============================================================
-
 \begin{theorem}\label{thm:compact-image}
 Let $f\colon X\to Y$ be continuous, and suppose $K\subseteq X$ is compact. Then,
 $f(K)$ is compact.
@@ -170,10 +161,7 @@ $f(X)$ contains its infimum and supremum, $y_1$ and $y_2$, respectively. Choose 
 s.t.\ $f(x_i)=y_i$, $1\le i\le 2$.
 \end{proof}
 
-% ===============================================================
 \section{Uniform continuity}
-% ===============================================================
-
 We should first distinguish between \emph{continuity} vs \emph{uniform continuity}.
 
 \medskip
@@ -229,10 +217,7 @@ $d_Y\big(f(\tilde{x}),f(x_{i_1})\big)<\frac{\eps}{2}$. Thus, we have that
 $\implies d_Y\big(f(x),f(\tilde{x})\big)<\eps$ $\implies$ $f$ is uniformly continuous.
 \end{proof}
 
-% ===============================================================
 \section{Homeomorphisms}
-% ===============================================================
-
 \begin{definition}[Homeomorphism]
 Let $(X,d_X)$, $(Y,d_Y)$ be metric spaces, and $f\colon X\to Y$ a map. We call $f$ a
 \emph{homeomorphism} if $f$ is (1) continuous and (2) bijective
@@ -253,11 +238,7 @@ $f(A^c)$ is also compact (Theorem~\ref{thm:compact-image}). In particular, $f(A^
 is closed. Hence, since $f$ is bijective, $f(A)=\big(f(A^c)\big)^c$ is open. Hence
 $(f^{-1})^{-1}(A)$ is open, and thus $f^{-1}\colon Y\to X$ is continuous.
 \end{proof}
-
-% ===============================================================
 \section{Continuity and connectedness}
-% ===============================================================
-
 \begin{theorem}\label{thm:connected-image}
 Let $f\colon X\to Y$ be continuous. Suppose $X$ is \emph{connected}. Then, $f(X)$ is
 also connected.
