@@ -150,11 +150,13 @@ If $t \neq x$,
 Let $(X,d)$ be a metric space, and define the function $f\colon X \to \R$.
 We say that the point $x_0 \in X$ is a \emph{local min.}\ if
 $\exists\, \delta > 0$ s.t.\ $\forall x \in B_\delta(x_0)$, $f(x_0) \le f(x)$.
-We call this a \emph{strict local min.}\ if the inequality is proper.
+We call this a \emph{strict local min.}\ if $f(x_0) < f(x)$
+$\forall x \in B_\delta(x_0) \setminus \{x_0\}$.
 
 Likewise, we say $x_0 \in X$ is a \emph{local max.}\ if
 $\exists\, \delta > 0$ s.t.\ $\forall x \in B_\delta(x_0)$, $f(x_0) \ge f(x)$.
-Again, we call this a \emph{strict local max.}\ if the inequality is proper.
+Again, we call this a \emph{strict local max.}\ if $f(x_0) > f(x)$
+$\forall x \in B_\delta(x_0) \setminus \{x_0\}$.
 \end{definition}
 
 \begin{theorem}
