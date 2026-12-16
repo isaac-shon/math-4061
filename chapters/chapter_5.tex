@@ -437,9 +437,9 @@ Apply L'H\^opital's Rule $(n-1)$ times, s.t.
 
 \begin{theorem}[Cauchy's Remainder]
 Let $f\colon [a,b] \to \R$ be a continuous function, $(n+1)$-times
-differentiable on $(a,b)$, and let $x_0 \in (a,b)$. Then
+differentiable on $(a,b)$, and let $x_0, x \in (a,b)$ with $x \neq x_0$. Then
 \[
-  \boxed{\; R_{n,x_0}(x) = \frac{f^{(n+1)}(\lambda_{x,x_0})}{n!}\,
+  \boxed{\; f(x) - P_{n,x_0}(x) = \frac{f^{(n+1)}(\lambda_{x,x_0})}{n!}\,
           (x - \lambda_{x,x_0})^n\,(x - x_0) \;}
 \]
 where $\lambda_{x,x_0} \in (x_0, x)$ or $\lambda_{x,x_0} \in (x, x_0)$
@@ -456,7 +456,7 @@ Observe that
 \]
 Then
 \begin{align*}
-  R_{n,x_0}(x) = f(x) - P_{n,x_0}(x)
+  f(x) - P_{n,x_0}(x)
   &= \underbrace{F(x) - F(x_0) = F'(\lambda_{x,x_0})(x - x_0)}_{\text{by MVT}} \\
   &= \underbrace{\frac{f^{(n+1)}(\lambda_{x,x_0})}{n!}(x - \lambda_{x,x_0})^n}_{F'(\lambda_{x,x_0})}
      (x - x_0). \qedhere
